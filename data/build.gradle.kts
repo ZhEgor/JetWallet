@@ -31,8 +31,8 @@ android {
             )
         }
     }
+    flavorDimensions += listOf("default")
 
-    flavorDimensions("default")
     productFlavors {
         register("prod")
         register("dev")

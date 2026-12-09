@@ -1,6 +1,9 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.library")
     kotlin("android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
@@ -23,8 +26,8 @@ android {
             )
         }
     }
+    flavorDimensions += listOf("default")
 
-    flavorDimensions("default")
     productFlavors {
         register("prod")
         register("dev")
@@ -33,24 +36,24 @@ android {
     buildFeatures {
         compose = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = Versions.composeCompiler
-    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-        freeCompilerArgs = freeCompilerArgs + "-P"
-        freeCompilerArgs = freeCompilerArgs + ("plugin:androidx.compose.compiler.plugins.kotlin:reportsDestination=" + project.buildDir.absolutePath + "/compose_metrics")
-        freeCompilerArgs = freeCompilerArgs + "-P"
-        freeCompilerArgs = freeCompilerArgs + ("plugin:androidx.compose.compiler.plugins.kotlin:metricsDestination=" + project.buildDir.absolutePath + "/compose_metrics")
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
     }
 }
 
-dependencies {
+composeCompiler {
+    metricsDestination.set(layout.buildDirectory.dir("compose_metrics"))
+    reportsDestination.set(layout.buildDirectory.dir("compose_metrics"))
+}
 
+dependencies {
     implementation(project(":domain"))
     implementation(project(":core:common"))
     implementation(project(":core:components"))

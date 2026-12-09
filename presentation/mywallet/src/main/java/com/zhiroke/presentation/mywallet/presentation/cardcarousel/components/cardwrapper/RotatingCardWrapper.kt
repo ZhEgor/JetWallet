@@ -41,7 +41,7 @@ fun RotatingCardWrapper(
         },
         onDoubleTap = onDoubleTap,
         cardContent = {
-            cardContent.invoke(isFrontSide = rotateY <= 90)
+            cardContent.invoke(rotateY <= 90)
         }
     )
 }

@@ -1,6 +1,7 @@
 plugins {
     id("com.android.library")
     kotlin("android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 
@@ -24,8 +25,8 @@ android {
             )
         }
     }
+    flavorDimensions += listOf("default")
 
-    flavorDimensions("default")
     productFlavors {
         register("prod")
         register("dev")
@@ -33,9 +34,6 @@ android {
 
     buildFeatures {
         compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = Versions.composeCompiler
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11

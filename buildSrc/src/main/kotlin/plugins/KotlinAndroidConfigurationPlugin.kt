@@ -27,10 +27,6 @@ class KotlinAndroidConfigurationPlugin : Plugin<Project> { // TODO: Finalize
     }
 }
 
-fun CommonExtension<*, *, *, *>.configureSdk() {
-    compileSdk = Configs.compileSdk
-}
-
 abstract class HelloTask : DefaultTask() {
 
     @TaskAction

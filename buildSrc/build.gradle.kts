@@ -8,6 +8,6 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.android.tools.build:gradle:7.0.0")
+    compileOnly("com.android.tools.build:gradle:9.5.3")
     gradleApi()
 }
