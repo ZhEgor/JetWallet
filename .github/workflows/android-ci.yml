@@ -17,7 +17,7 @@ jobs:
       - name: setup JDK 17
         uses: actions/setup-java@v5
         with:
-          distribution: timurin
+          distribution: temurin
           java-version: 17
 
       - name: Setup Gradle
