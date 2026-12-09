@@ -5,7 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
-import com.zhiroke.data.datasources.keystore.CryptoManager
+import com.zhiroke.data.datasources.keystore.KeyStoreHelper
 import com.zhiroke.data.datasources.room.database.WALLET_DATABASE_NAME
 import com.zhiroke.data.datasources.room.database.WalletDatabase
 import com.zhiroke.data.di.modules.provideWalletRoomDatabase
@@ -21,7 +21,7 @@ import org.junit.runner.RunWith
 class WalletDatabaseTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val passwordProvider = PasswordProvider(context = context, cryptoManager = CryptoManager())
+    private val passwordProvider = PasswordProvider(context = context, keyStoreHelper = KeyStoreHelper())
     private val securedDatabase = provideWalletRoomDatabase(
         context = context,
         passwordProvider = passwordProvider
