@@ -19,7 +19,7 @@ android {
             isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
@@ -40,7 +40,6 @@ android {
 }
 
 dependencies {
-
     implementation(projects.core.common)
     implementation(projects.core.components)
     implementation(projects.core.navigation)

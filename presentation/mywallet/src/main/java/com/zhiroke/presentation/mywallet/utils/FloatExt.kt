@@ -1,6 +1,5 @@
 package com.zhiroke.presentation.mywallet.utils
 
-
 infix fun Float.roundUpToMultipleOf(multiplier: Float): Float {
     val diff = this % multiplier
     return if (multiplier / 2 > diff) {

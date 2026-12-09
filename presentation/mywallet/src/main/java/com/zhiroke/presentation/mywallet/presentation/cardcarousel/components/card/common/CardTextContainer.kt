@@ -13,6 +13,6 @@ fun CardTextContainer(modifier: Modifier = Modifier, content: @Composable () -> 
     Surface(
         modifier = modifier.clip(shape = MaterialShapes.small),
         color = MaterialColor.primary,
-        content = content
+        content = content,
     )
 }

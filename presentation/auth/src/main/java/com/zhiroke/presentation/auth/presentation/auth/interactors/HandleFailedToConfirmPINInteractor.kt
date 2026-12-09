@@ -9,7 +9,7 @@ import com.zhiroke.presentation.auth.presentation.auth.AuthEvent
 import com.zhiroke.presentation.auth.presentation.auth.AuthState
 
 internal class HandleFailedToConfirmPINInteractor(
-    private val appContext: Context
+    private val appContext: Context,
 ) : SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): BaseEvent {

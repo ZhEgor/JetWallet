@@ -12,9 +12,13 @@ import com.zhiroke.jetwallet.navigation.subgraphs.myWalletGraph
 fun NavigationGraph(
     modifier: Modifier = Modifier,
     navController: NavHostController,
-    startDestination: String = AuthNavDirections.auth.destination
+    startDestination: String = AuthNavDirections.auth.destination,
 ) {
-    NavHost(modifier = modifier, navController = navController, startDestination = startDestination) {
+    NavHost(
+        modifier = modifier,
+        navController = navController,
+        startDestination = startDestination,
+    ) {
         authGraph()
         myWalletGraph()
     }

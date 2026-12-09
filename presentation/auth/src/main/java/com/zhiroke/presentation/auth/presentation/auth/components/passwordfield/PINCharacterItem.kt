@@ -24,26 +24,22 @@ internal fun PINCharacterItem(
 ) {
 
     Surface(
-        modifier = modifier
-            .clip(RoundedCornerShape(dp_64))
-            .background(color = MaterialColor.primary),
-        color = MaterialColor.primaryContainer
+        modifier =
+            modifier.clip(RoundedCornerShape(dp_64)).background(color = MaterialColor.primary),
+        color = MaterialColor.primaryContainer,
     ) {
-
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             if (visible) {
                 Text(
                     text = char?.toString() ?: "",
-                    fontSize = textFontSize
+                    fontSize = textFontSize,
                 )
             } else if (char != null) {
                 Spacer(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(color = MaterialColor.onPrimaryContainer)
+                    modifier =
+                        Modifier.fillMaxSize().background(color = MaterialColor.onPrimaryContainer),
                 )
             }
-
         }
     }
 }

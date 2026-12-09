@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import com.zhiroke.core.theme.utils.MaterialTypography
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.common.CardTextContainer
 
-
 @Composable
 internal fun CardholderContainer(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 
@@ -19,6 +18,6 @@ internal fun CardholderText(modifier: Modifier = Modifier, cardholder: String) {
     Text(
         modifier = modifier,
         text = cardholder,
-        style = MaterialTypography.titleMedium
+        style = MaterialTypography.titleMedium,
     )
 }

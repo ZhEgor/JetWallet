@@ -8,16 +8,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import com.zhiroke.core.components.cardwrapper.StatelessCardWrapper
 
-
-/**
- * Stateful rotating card
- */
+/** Stateful rotating card */
 @Composable
 fun RotatingCardWrapper(
     modifier: Modifier = Modifier,
     initialIsFrontSide: Boolean = true,
     onLongPress: ((isFront: Boolean) -> Unit)? = null,
-    cardContent: @Composable (isFrontSide: Boolean) -> Unit
+    cardContent: @Composable (isFrontSide: Boolean) -> Unit,
 ) {
     var isFrontSide by rememberSaveable(initialIsFrontSide) { mutableStateOf(initialIsFrontSide) }
     val rotateX by remember { mutableStateOf(0f) }
@@ -27,10 +24,12 @@ fun RotatingCardWrapper(
         isFrontSide = !isFrontSide
     }
 
-    rotateY = animateFloatAsState(
-        targetValue = if (isFrontSide) 0f else 180f,
-        animationSpec = tween(durationMillis = 1500),
-    ).value
+    rotateY =
+        animateFloatAsState(
+                targetValue = if (isFrontSide) 0f else 180f,
+                animationSpec = tween(durationMillis = 1500),
+            )
+            .value
 
     StatelessCardWrapper(
         modifier = modifier,
@@ -42,6 +41,6 @@ fun RotatingCardWrapper(
         onDoubleTap = onDoubleTap,
         cardContent = {
             cardContent.invoke(rotateY <= 90)
-        }
+        },
     )
 }

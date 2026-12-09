@@ -22,30 +22,30 @@ internal fun IconDialButton(
     @DrawableRes resId: Int,
     iconSize: Dp,
     command: PINKeyboardCommand,
-    onClick: (PINKeyboardCommand) -> Unit
+    onClick: (PINKeyboardCommand) -> Unit,
 ) {
 
     val onButtonClick = rememberLambda {
         onClick.invoke(command)
     }
 
-    val buttonColors = ButtonDefaults.buttonColors(
-        containerColor = MaterialColor.secondary,
-        contentColor = MaterialColor.onSecondary
-    )
+    val buttonColors =
+        ButtonDefaults.buttonColors(
+            containerColor = MaterialColor.secondary,
+            contentColor = MaterialColor.onSecondary,
+        )
 
     Button(
         modifier = modifier,
         colors = buttonColors,
         shape = CircleShape,
         onClick = onButtonClick,
-        contentPadding = PaddingValues(dp_0)
+        contentPadding = PaddingValues(dp_0),
     ) {
-
         Icon(
             modifier = Modifier.size(iconSize),
             painter = painterResource(id = resId),
-            contentDescription = null // TODO change me
+            contentDescription = null, // TODO change me
         )
     }
 }

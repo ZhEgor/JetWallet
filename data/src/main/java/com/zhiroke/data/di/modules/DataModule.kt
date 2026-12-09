@@ -18,17 +18,18 @@ import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
 fun dataModule() = module {
-
     factoryOf(::provideWalletRoomDatabase)
     factoryOf(::provideBankCardDao)
     factoryOf(::provideEncryptedSharedPreferences)
     factoryOf(::KeyStoreHelper)
     factoryOf(::PasswordProvider)
     factoryOf(::SecuredPrefsImpl) { bind<SecuredPrefs>() }
-
 }
 
-internal fun provideWalletRoomDatabase(context: Context, passwordProvider: PasswordProvider): WalletDatabase {
+internal fun provideWalletRoomDatabase(
+    context: Context,
+    passwordProvider: PasswordProvider,
+): WalletDatabase {
     System.loadLibrary("sqlcipher")
     val password = passwordProvider.getPassword(fileName = "wallet_db_password.bin")
     return Room.databaseBuilder(context, WalletDatabase::class.java, WALLET_DATABASE_NAME).run {
@@ -42,15 +43,13 @@ private fun provideBankCardDao(walletDatabase: WalletDatabase): BankCardDao {
 }
 
 internal fun provideEncryptedSharedPreferences(context: Context): SharedPreferences {
-    val masterKey = MasterKey.Builder(context)
-        .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-        .build()
+    val masterKey = MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build()
 
     return EncryptedSharedPreferences.create(
         context,
         "secured_user_prefs",
         masterKey,
         EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
     )
 }

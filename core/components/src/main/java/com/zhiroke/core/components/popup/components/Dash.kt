@@ -16,11 +16,11 @@ import com.zhiroke.core.theme.utils.MaterialShapes
 internal fun Dash() {
 
     Spacer(
-        modifier = Modifier
-            .padding(vertical = dp_16)
-            .size(width = dp_64, height = dp_6)
-            .clip(MaterialShapes.extraSmall)
-            .background(color = MaterialColor.secondary)
+        modifier =
+            Modifier.padding(vertical = dp_16)
+                .size(width = dp_64, height = dp_6)
+                .clip(MaterialShapes.extraSmall)
+                .background(color = MaterialColor.secondary),
     )
 }
 

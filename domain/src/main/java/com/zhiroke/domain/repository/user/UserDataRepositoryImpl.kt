@@ -5,7 +5,7 @@ import com.zhiroke.data.datasources.securedprefs.SecuredPrefs
 
 class UserDataRepositoryImpl(
     private val bankCardDao: BankCardDao,
-    private val securedPrefs: SecuredPrefs
+    private val securedPrefs: SecuredPrefs,
 ) : UserDataRepository {
 
     override suspend fun setUnlockTime(timeInMillis: Long) {

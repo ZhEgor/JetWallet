@@ -16,27 +16,22 @@ import com.zhiroke.core.theme.utils.MaterialShapes
 import com.zhiroke.domain.models.BankCard
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.back.components.VerificationNumberText
 
-
-/**
- * Immutable - because we use Text() for content
- */
+/** Immutable - because we use Text() for content */
 @Composable
 internal fun ImmutableBackSideCard(bankCard: BankCard) {
 
     EuropeanCardRatioContainer(modifier = Modifier.clip(shape = MaterialShapes.medium)) {
-
         StatelessBackSideCard(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(color = MaterialColor.primaryContainer)
-                .graphicsLayer(rotationY = 180f),
+            modifier =
+                Modifier.fillMaxSize()
+                    .background(color = MaterialColor.primaryContainer)
+                    .graphicsLayer(rotationY = 180f),
             verificationNumberContent = {
-
                 VerificationNumberText(
                     modifier = Modifier.padding(vertical = dp_4, horizontal = dp_8),
-                    number = bankCard.verificationNumber
+                    number = bankCard.verificationNumber,
                 )
-            }
+            },
         )
     }
 }
@@ -46,6 +41,6 @@ internal fun ImmutableBackSideCard(bankCard: BankCard) {
 private fun ImmutableBackSideCardPreview() {
 
     ImmutableBackSideCard(
-        bankCard = BankCard.dummy()
+        bankCard = BankCard.dummy(),
     )
 }

@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 
 internal class DropAllDataInteractor(
     private val userDataRepository: UserDataRepository,
-    private val navigationManager: NavigationManager
+    private val navigationManager: NavigationManager,
 ) : SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): BaseEvent {

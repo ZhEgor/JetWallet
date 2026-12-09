@@ -19,7 +19,7 @@ internal abstract class Recognizer(
     protected val pattern: String,
     protected val iterationLimitMin: Int,
     protected val iterationLimitMax: Int,
-    protected val onSuccess: (String) -> Unit
+    protected val onSuccess: (String) -> Unit,
 ) {
 
     private val job = SupervisorJob()
@@ -49,7 +49,11 @@ internal abstract class Recognizer(
             fedSelection.collectLatest { selection ->
                 currentIteration++
                 findBestMatch(selection = selection).let { bestMatch ->
-                    if ((bestMatch.length == pattern.length && currentIteration <= iterationLimitMin) || currentIteration >= iterationLimitMax) {
+                    if (
+                        (bestMatch.length == pattern.length &&
+                            currentIteration <= iterationLimitMin) ||
+                            currentIteration >= iterationLimitMax
+                    ) {
                         isFeedingStopped = true
                         bestMatch.filterNot(pattern::contains).let(onSuccess)
                         return@collectLatest

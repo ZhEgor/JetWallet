@@ -20,48 +20,45 @@ import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.ca
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.front.ImmutableFrontSideCard
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.cardwrapper.RotatingCardWrapper
 
-
 @Composable
 internal fun BankCard(
-    card: BankCard, onCopy: (String) -> Unit,
+    card: BankCard,
+    onCopy: (String) -> Unit,
     onEditClick: (BankCard) -> Unit,
-    onDeleteClick: (BankCard) -> Unit
+    onDeleteClick: (BankCard) -> Unit,
 ) {
 
     RotatingCardWrapper(
-        modifier = Modifier
-            .wrapContentSize()
-            .padding(horizontal = dp_16, vertical = dp_32),
-        onLongPress = rememberLambda { isFrontSide ->
-            if (isFrontSide) {
-                onCopy.invoke(card.number)
-            }
-        }
+        modifier = Modifier.wrapContentSize().padding(horizontal = dp_16, vertical = dp_32),
+        onLongPress =
+            rememberLambda { isFrontSide ->
+                if (isFrontSide) {
+                    onCopy.invoke(card.number)
+                }
+            },
     ) { isFrontSide ->
-
         if (isFrontSide) {
             ImmutableFrontSideCard(
                 bankCard = card,
                 toolsContent = {
-
                     IconButton(onClick = { onEditClick.invoke(card) }) {
-                       Icon(
-                           modifier = Modifier.size(dp_24),
-                           imageVector = Icons.Rounded.Edit,
-                           contentDescription = null,
-                           tint = MaterialColor.primary
-                       )
+                        Icon(
+                            modifier = Modifier.size(dp_24),
+                            imageVector = Icons.Rounded.Edit,
+                            contentDescription = null,
+                            tint = MaterialColor.primary,
+                        )
                     }
 
                     IconButton(onClick = { onDeleteClick.invoke(card) }) {
-                       Icon(
-                           modifier = Modifier.size(dp_24),
-                           imageVector = Icons.Rounded.Delete,
-                           contentDescription = null,
-                           tint = MaterialColor.primary
-                       )
+                        Icon(
+                            modifier = Modifier.size(dp_24),
+                            imageVector = Icons.Rounded.Delete,
+                            contentDescription = null,
+                            tint = MaterialColor.primary,
+                        )
                     }
-                }
+                },
             )
         } else {
             ImmutableBackSideCard(bankCard = card)

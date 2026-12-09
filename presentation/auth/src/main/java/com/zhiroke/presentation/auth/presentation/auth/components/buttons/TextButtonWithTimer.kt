@@ -23,7 +23,7 @@ fun TextButtonWithTimer(
     elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
     border: BorderStroke? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
-    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
 
     val context = LocalContext.current
@@ -52,12 +52,11 @@ fun TextButtonWithTimer(
         elevation = elevation,
         border = border,
         contentPadding = contentPadding,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
     ) {
-
         Text(
             text = textWithTimer,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
     }
 }

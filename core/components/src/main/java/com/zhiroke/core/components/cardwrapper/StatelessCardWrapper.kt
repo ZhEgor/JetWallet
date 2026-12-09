@@ -14,7 +14,6 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import com.zhiroke.core.common.utils.ifNotNullThen
 
-
 @Composable
 fun StatelessCardWrapper(
     modifier: Modifier = Modifier,
@@ -24,32 +23,32 @@ fun StatelessCardWrapper(
     onDoubleTap: ((Offset) -> Unit)? = null,
     onLongPress: ((Offset) -> Unit)? = null,
     onGloballyPositioned: ((LayoutCoordinates) -> Unit)? = null,
-    cardContent: @Composable () -> Unit
+    cardContent: @Composable () -> Unit,
 ) {
 
     Box(modifier = modifier) {
-
         Box(
-            modifier = Modifier
-                .pointerInput(Unit) {
-                    detectTapGestures(onDoubleTap = onDoubleTap, onLongPress = onLongPress)
-                }
-                .ifNotNullThen(value = onGloballyPositioned) { onGloballyPositioned ->
-                    onGloballyPositioned(onGloballyPositioned = onGloballyPositioned) // Android Studio bug
-                }
-                .ifNotNullThen(value = onDrag) { onDrag ->
-                    pointerInput(Unit) {
-                        detectDragGestures(onDrag = onDrag)
+            modifier =
+                Modifier.pointerInput(Unit) {
+                        detectTapGestures(onDoubleTap = onDoubleTap, onLongPress = onLongPress)
                     }
-                }
-                .graphicsLayer {
-                    transformOrigin = TransformOrigin(0.5f, 0.5f)
-                    rotationX = rotateX
-                    rotationY = rotateY
-                    cameraDistance = 8f * density
-                }
+                    .ifNotNullThen(value = onGloballyPositioned) { onGloballyPositioned ->
+                        onGloballyPositioned(
+                            onGloballyPositioned = onGloballyPositioned,
+                        ) // Android Studio bug
+                    }
+                    .ifNotNullThen(value = onDrag) { onDrag ->
+                        pointerInput(Unit) {
+                            detectDragGestures(onDrag = onDrag)
+                        }
+                    }
+                    .graphicsLayer {
+                        transformOrigin = TransformOrigin(0.5f, 0.5f)
+                        rotationX = rotateX
+                        rotationY = rotateY
+                        cameraDistance = 8f * density
+                    },
         ) {
-
             cardContent.invoke()
         }
     }

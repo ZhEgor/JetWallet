@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.zhiroke.core.cardrecognition.R
 
-
 @Composable
 internal fun Rationale(
     onDismissRequest: () -> Unit,
@@ -23,10 +22,9 @@ internal fun Rationale(
         },
         confirmButton = {
             Button(onClick = onRequestPermission) {
-
                 Text(stringResource(R.string.rational_permission_request_confirm_button))
             }
         },
-        onDismissRequest = onDismissRequest
+        onDismissRequest = onDismissRequest,
     )
 }

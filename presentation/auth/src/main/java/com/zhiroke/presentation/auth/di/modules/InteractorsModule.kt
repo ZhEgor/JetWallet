@@ -4,9 +4,7 @@ import com.zhiroke.presentation.auth.presentation.auth.interactors.*
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
-
 internal fun interactorsModule() = module {
-
     factoryOf(::KeyboardHandlerInteractor)
     factoryOf(::BiometricAuthInteractor)
     factoryOf(::CheckForBioAuthSupportInteractor)
@@ -19,5 +17,4 @@ internal fun interactorsModule() = module {
     factoryOf(::HandlePINAuthFailureInteractor)
     factoryOf(::HandleFailedToConfirmPINInteractor)
     factoryOf(::DropAllDataInteractor)
-
 }

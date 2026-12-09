@@ -25,13 +25,11 @@ fun ErrorToast(text: String?) {
 @Composable
 private fun ErrorBlock(modifier: Modifier = Modifier, text: String) {
     Surface(
-        modifier = modifier
-            .width(width = dp_360)
-            .defaultMinSize(minHeight = dp_96)
-            .padding(all = dp_16),
+        modifier =
+            modifier.width(width = dp_360).defaultMinSize(minHeight = dp_96).padding(all = dp_16),
         shape = MaterialShapes.large,
         color = MaterialColor.errorContainer,
-        contentColor = MaterialColor.onErrorContainer
+        contentColor = MaterialColor.onErrorContainer,
     ) {
         Text(
             modifier = Modifier.padding(all = dp_8),
@@ -39,12 +37,12 @@ private fun ErrorBlock(modifier: Modifier = Modifier, text: String) {
         )
     }
 }
+
 @Composable
 private fun ErrorContainer(content: @Composable BoxScope.() -> Unit) {
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
     ) {
-
         content.invoke(this)
     }
 }

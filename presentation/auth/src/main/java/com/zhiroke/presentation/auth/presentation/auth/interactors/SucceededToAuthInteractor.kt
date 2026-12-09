@@ -12,7 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 internal class SucceededToAuthInteractor(
-    private val navigationManager: NavigationManager
+    private val navigationManager: NavigationManager,
 ) : SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): BaseEvent {

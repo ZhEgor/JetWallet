@@ -1,6 +1,5 @@
 package com.zhiroke.core.common.utils
 
-
 inline fun <T> T.ifThen(predicate: () -> Boolean, other: T.() -> T): T {
     return if (predicate.invoke()) {
         other.invoke(this)

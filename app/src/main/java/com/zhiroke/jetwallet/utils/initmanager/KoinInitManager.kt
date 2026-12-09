@@ -21,7 +21,7 @@ class KoinInitManager(private val application: Application) : InitManager {
                 navigationModule(),
                 commonModule(),
                 authModules(),
-                myWalletModules()
+                myWalletModules(),
             )
         }
     }

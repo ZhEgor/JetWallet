@@ -2,18 +2,18 @@ package com.zhiroke.core.cardrecognition.recognizer
 
 import android.util.Log
 
-
 internal class DigitRecognizer(
     pattern: String,
     iterationLimitMin: Int = 5,
     iterationLimitMax: Int = 10,
-    onSuccess: (String) -> Unit
-) : Recognizer(
-    pattern = pattern,
-    iterationLimitMin = iterationLimitMin,
-    iterationLimitMax = iterationLimitMax,
-    onSuccess = onSuccess
-) {
+    onSuccess: (String) -> Unit,
+) :
+    Recognizer(
+        pattern = pattern,
+        iterationLimitMin = iterationLimitMin,
+        iterationLimitMax = iterationLimitMax,
+        onSuccess = onSuccess,
+    ) {
 
     override fun findBestMatch(selection: Selection): String {
         val unrecognizedSymbol = DIGIT_SYMBOL
@@ -25,19 +25,27 @@ internal class DigitRecognizer(
                 for (j in selection.indices) {
                     val matchingSymbol = selection[j][i]
                     if (matchingSymbol.isDigit()) {
-                        bestMatchesForSymbol[matchingSymbol] = bestMatchesForSymbol[matchingSymbol]?.let { it + 1 } ?: 1 // creating selection of repeating ones
+                        bestMatchesForSymbol[matchingSymbol] =
+                            bestMatchesForSymbol[matchingSymbol]?.let { it + 1 }
+                                ?: 1 // creating selection of repeating ones
                     }
                 }
-                bestMatchesForSymbol.maxByOrNull { it.value }?.key?.let { symbol ->
-                    bestMatch[i] = symbol
-                }
+                bestMatchesForSymbol
+                    .maxByOrNull { it.value }
+                    ?.key
+                    ?.let { symbol ->
+                        bestMatch[i] = symbol
+                    }
             } else {
                 bestMatch[i] = pattern[i]
             }
         }
 
-        return bestMatch.filterNot { symbol -> symbol == unrecognizedSymbol }.joinToString("").also {
-            Log.d("JET_TAG", "$currentIteration. potential best match: $it")
-        }
+        return bestMatch
+            .filterNot { symbol -> symbol == unrecognizedSymbol }
+            .joinToString("")
+            .also {
+                Log.d("JET_TAG", "$currentIteration. potential best match: $it")
+            }
     }
 }

@@ -19,30 +19,26 @@ import com.zhiroke.core.theme.demensions.dp_96
 import com.zhiroke.core.theme.utils.MaterialColor
 import com.zhiroke.core.theme.utils.MaterialShapes
 
-
 @Composable
 internal fun BoxScope.AddCardButton(onClick: () -> Unit) {
 
-    val buttonColors = ButtonDefaults.buttonColors(
-        containerColor = MaterialColor.secondary,
-        contentColor = MaterialColor.onSecondary
-    )
+    val buttonColors =
+        ButtonDefaults.buttonColors(
+            containerColor = MaterialColor.secondary,
+            contentColor = MaterialColor.onSecondary,
+        )
 
     Button(
-        modifier = Modifier
-            .size(dp_96)
-            .align(Alignment.BottomEnd)
-            .padding(dp_16),
+        modifier = Modifier.size(dp_96).align(Alignment.BottomEnd).padding(dp_16),
         colors = buttonColors,
         shape = MaterialShapes.small,
         onClick = onClick,
-        contentPadding = PaddingValues(dp_0)
+        contentPadding = PaddingValues(dp_0),
     ) {
-
         Icon(
             modifier = Modifier.size(dp_24),
             imageVector = Icons.Rounded.Add,
-            contentDescription = null
+            contentDescription = null,
         )
     }
 }

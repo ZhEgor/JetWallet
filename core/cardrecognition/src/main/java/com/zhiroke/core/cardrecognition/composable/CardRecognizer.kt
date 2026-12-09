@@ -9,20 +9,23 @@ fun CardRecognizer(
     modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
     onFrontSideCardRecognized: (cardNumber: String, expirationDate: String) -> Unit,
-    onBackSideCardRecognized: (verificationNumber: String) -> Unit
+    onBackSideCardRecognized: (verificationNumber: String) -> Unit,
 ) {
 
     RequestPermissionHelper(
         permission = android.Manifest.permission.CAMERA,
         permissionNotGrantedContent = { onRequestPermission ->
-            Rationale(onDismissRequest = onDismissRequest, onRequestPermission = onRequestPermission)
+            Rationale(
+                onDismissRequest = onDismissRequest,
+                onRequestPermission = onRequestPermission,
+            )
         },
         permissionGrantedContent = {
             UnsafeCardRecognizer(
                 modifier = modifier,
                 onFrontSideCardRecognized = onFrontSideCardRecognized,
-                onBackSideCardRecognized = onBackSideCardRecognized
+                onBackSideCardRecognized = onBackSideCardRecognized,
             )
-        }
+        },
     )
 }

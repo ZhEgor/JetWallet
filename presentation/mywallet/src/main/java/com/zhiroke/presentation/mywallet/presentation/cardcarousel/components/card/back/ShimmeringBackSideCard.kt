@@ -13,27 +13,21 @@ import com.zhiroke.core.theme.utils.MaterialColor
 import com.zhiroke.core.theme.utils.MaterialShapes
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.back.components.VerificationNumberContainer
 
-
-/**
- * For loading state
- */
+/** For loading state */
 @Composable
 internal fun ShimmeringBackSideCard() {
 
     EuropeanCardRatioContainer(modifier = Modifier.clip(shape = MaterialShapes.medium)) {
-
         StatelessBackSideCard(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(color = MaterialColor.primaryContainer)
-                .graphicsLayer(rotationY = 180f),
+            modifier =
+                Modifier.fillMaxSize()
+                    .background(color = MaterialColor.primaryContainer)
+                    .graphicsLayer(rotationY = 180f),
             verificationNumberContent = {
-
                 VerificationNumberContainer {
-
                     ShimmeringTextSize(text = "123")
                 }
-            }
+            },
         )
     }
 }

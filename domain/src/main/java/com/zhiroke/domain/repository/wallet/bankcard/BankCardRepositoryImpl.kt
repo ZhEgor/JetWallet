@@ -23,6 +23,8 @@ internal class BankCardRepositoryImpl(private val bankCardDao: BankCardDao) : Ba
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun fetchAll(): Flow<List<BankCard>> {
-        return bankCardDao.readAll().flatMapLatest { list -> flowOf(list.map { localCard -> localCard.toUi() }) }
+        return bankCardDao.readAll().flatMapLatest { list ->
+            flowOf(list.map { localCard -> localCard.toUi() })
+        }
     }
 }

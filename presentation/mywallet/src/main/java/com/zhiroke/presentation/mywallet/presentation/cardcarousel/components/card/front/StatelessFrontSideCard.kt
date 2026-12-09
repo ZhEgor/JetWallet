@@ -9,35 +9,33 @@ import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.ca
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.front.components.ExpirationDateContainer
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.front.components.SkinContainer
 
-
 @Composable
 internal fun StatelessFrontSideCard(
     modifier: Modifier = Modifier,
     cardNumberContent: @Composable () -> Unit,
     expirationDateContent: @Composable () -> Unit,
     cardholderContent: @Composable () -> Unit,
-    skinContent: (@Composable () -> Unit)? = null
+    skinContent: (@Composable () -> Unit)? = null,
 ) {
 
     Box(modifier = modifier) {
-
         skinContent?.let { content ->
             SkinContainer(content = content)
         }
 
         CardNumberContainer(
             modifier = Modifier.align(alignment = Alignment.Center),
-            content = cardNumberContent
+            content = cardNumberContent,
         )
 
         ExpirationDateContainer(
             modifier = Modifier.align(alignment = Alignment.BottomStart),
-            content = expirationDateContent
+            content = expirationDateContent,
         )
 
         CardholderContainer(
             modifier = Modifier.align(alignment = Alignment.BottomEnd),
-            content = cardholderContent
+            content = cardholderContent,
         )
     }
 }

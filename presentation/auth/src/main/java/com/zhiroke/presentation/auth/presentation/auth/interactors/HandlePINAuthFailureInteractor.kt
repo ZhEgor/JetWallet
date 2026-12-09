@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.flowOf
 
 internal class HandlePINAuthFailureInteractor(
     private val userDataRepository: UserDataRepository,
-    private val appContext: Context
+    private val appContext: Context,
 ) : SubscriptionInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): Flow<BaseEvent> {
@@ -25,7 +25,9 @@ internal class HandlePINAuthFailureInteractor(
             flow {
                 while (!state.loginState.isPINUnlocked) {
                     delay(1000)
-                    val leftSeconds = ((state.loginState.unlockAttemptTime - System.currentTimeMillis()) / 1000).toInt()
+                    val leftSeconds =
+                        ((state.loginState.unlockAttemptTime - System.currentTimeMillis()) / 1000)
+                            .toInt()
                     emit(AuthEvent.ChangeLeftSecondsToBeUnlocked(leftSeconds = leftSeconds))
                 }
                 emit(AuthEvent.ChangeLeftSecondsToBeUnlocked(leftSeconds = null))
@@ -33,6 +35,6 @@ internal class HandlePINAuthFailureInteractor(
         } else flowOf(AuthEvent.None)
     }
 
-    override fun canHandle(event: AuthEvent): Boolean = event is AuthEvent.FailedPINAuth
-            || event is AuthEvent.LoadedUnlockAttemptTime
+    override fun canHandle(event: AuthEvent): Boolean =
+        event is AuthEvent.FailedPINAuth || event is AuthEvent.LoadedUnlockAttemptTime
 }

@@ -6,7 +6,6 @@ import com.zhiroke.core.common.coroutines.AppDispatchersProvider
 import com.zhiroke.core.common.coroutines.DispatchersProvider
 import com.zhiroke.presentation.auth.presentation.auth.interactors.*
 
-
 internal class AuthViewModel(
     reducer: AuthReducer,
     dispatchers: DispatchersProvider,
@@ -21,32 +20,57 @@ internal class AuthViewModel(
     getUnlockPINTimeInteractor: GetUnlockPINTimeInteractor?,
     handlePINAuthFailureInteractor: HandlePINAuthFailureInteractor?,
     handleFailedToConfirmPINInteractor: HandleFailedToConfirmPINInteractor?,
-    dropAllDataInteractor: DropAllDataInteractor?
-) : BaseViewModel<AuthState, AuthEvent>(
-    dispatchers = dispatchers,
-    reducer = reducer,
-    interactors = setOfNotNull(keyboardHandlerInteractor, biometricAuthInteractor,
-        checkForBioAuthSupportInteractor, succeededToAuthInteractor, confirmPINInteractor,
-        getPINInteractor, pinAuthInteractor, authErrorStopperInteractor, getUnlockPINTimeInteractor,
-        handlePINAuthFailureInteractor, handleFailedToConfirmPINInteractor, dropAllDataInteractor
-    ),
-    initialEvent = AuthEvent.Load
-) {
+    dropAllDataInteractor: DropAllDataInteractor?,
+) :
+    BaseViewModel<AuthState, AuthEvent>(
+        dispatchers = dispatchers,
+        reducer = reducer,
+        interactors =
+            setOfNotNull(
+                keyboardHandlerInteractor,
+                biometricAuthInteractor,
+                checkForBioAuthSupportInteractor,
+                succeededToAuthInteractor,
+                confirmPINInteractor,
+                getPINInteractor,
+                pinAuthInteractor,
+                authErrorStopperInteractor,
+                getUnlockPINTimeInteractor,
+                handlePINAuthFailureInteractor,
+                handleFailedToConfirmPINInteractor,
+                dropAllDataInteractor,
+            ),
+        initialEvent = AuthEvent.Load,
+    ) {
 
     fun executeCommand(command: PINKeyboardCommand) =
         sendEvent(AuthEvent.ExecuteKeyboardCommand(command = command))
 
     fun authWithBio(command: PINKeyboardCommand) = sendEvent(AuthEvent.AuthWithBio)
 
-    fun changeScreenStatusToSetPIN() = sendEvent(AuthEvent.ChangeScreenStatus(screenStatus = AuthState.AuthScreenStatus.SET_PIN))
+    fun changeScreenStatusToSetPIN() =
+        sendEvent(AuthEvent.ChangeScreenStatus(screenStatus = AuthState.AuthScreenStatus.SET_PIN))
 
-    fun changeScreenStatusToConfirmPIN() = sendEvent(AuthEvent.ChangeScreenStatus(screenStatus = AuthState.AuthScreenStatus.CONFIRM_PIN))
+    fun changeScreenStatusToConfirmPIN() =
+        sendEvent(
+            AuthEvent.ChangeScreenStatus(screenStatus = AuthState.AuthScreenStatus.CONFIRM_PIN),
+        )
 
     fun confirmPIN() = sendEvent(AuthEvent.ConfirmPIN)
 
-    fun hideDropDataPopUp() = sendEvent(AuthEvent.ChangeDropDataPopUpState(state.value.loginState.dropDataPopUpState.copy(isShown = false)))
+    fun hideDropDataPopUp() =
+        sendEvent(
+            AuthEvent.ChangeDropDataPopUpState(
+                state.value.loginState.dropDataPopUpState.copy(isShown = false),
+            ),
+        )
 
-    fun showDropDataPopUp() = sendEvent(AuthEvent.ChangeDropDataPopUpState(state.value.loginState.dropDataPopUpState.copy(isShown = true)))
+    fun showDropDataPopUp() =
+        sendEvent(
+            AuthEvent.ChangeDropDataPopUpState(
+                state.value.loginState.dropDataPopUpState.copy(isShown = true),
+            ),
+        )
 
     fun dropAllData() = sendEvent(AuthEvent.DropAllData)
 }
@@ -68,6 +92,6 @@ internal fun getDummyAuthViewModel(): AuthViewModel {
         getUnlockPINTimeInteractor = null,
         handlePINAuthFailureInteractor = null,
         handleFailedToConfirmPINInteractor = null,
-        dropAllDataInteractor = null
+        dropAllDataInteractor = null,
     )
 }

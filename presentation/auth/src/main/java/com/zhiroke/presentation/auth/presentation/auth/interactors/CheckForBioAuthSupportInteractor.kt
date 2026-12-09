@@ -8,7 +8,7 @@ import com.zhiroke.presentation.auth.presentation.auth.AuthState
 import com.zhiroke.presentation.auth.utils.managers.BiometricAuthManager
 
 internal class CheckForBioAuthSupportInteractor(
-    private val biometricAuthManager: BiometricAuthManager
+    private val biometricAuthManager: BiometricAuthManager,
 ) : SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): BaseEvent {

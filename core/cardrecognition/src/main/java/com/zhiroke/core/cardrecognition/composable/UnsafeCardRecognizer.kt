@@ -29,7 +29,7 @@ import kotlinx.coroutines.asExecutor
 internal fun UnsafeCardRecognizer(
     modifier: Modifier = Modifier,
     onFrontSideCardRecognized: (cardNumber: String, expirationDate: String) -> Unit,
-    onBackSideCardRecognized: (verificationNumber: String) -> Unit
+    onBackSideCardRecognized: (verificationNumber: String) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -39,31 +39,33 @@ internal fun UnsafeCardRecognizer(
     val cameraExecutor = remember { Dispatchers.Default.limitedParallelism(2).asExecutor() }
     val textScanner = remember { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
 
-
     LaunchedEffect(Unit) {
         var recognizedCardNumber: String? = null
         var recognizedExpirationDate: String? = null
 
-        val cardNumberRecognizer = DigitRecognizer(pattern = "xxxx xxxx xxxx xxxx") { cardNumber ->
-            recognizedCardNumber = cardNumber
-            recognizedExpirationDate?.let { expirationDate ->
-                onFrontSideCardRecognized.invoke(cardNumber, expirationDate)
+        val cardNumberRecognizer =
+            DigitRecognizer(pattern = "xxxx xxxx xxxx xxxx") { cardNumber ->
+                recognizedCardNumber = cardNumber
+                recognizedExpirationDate?.let { expirationDate ->
+                    onFrontSideCardRecognized.invoke(cardNumber, expirationDate)
+                }
+                Log.d("JET_TAG", "\n\n\n\n\nbest match: $cardNumber")
             }
-            Log.d("JET_TAG", "\n\n\n\n\nbest match: $cardNumber")
-        }
-        val expirationDateRecognizer = DigitRecognizer(pattern = "xx/xx") { expirationDate ->
-            recognizedExpirationDate = expirationDate
-            recognizedCardNumber?.let { cardNumber ->
-                onFrontSideCardRecognized.invoke(cardNumber, expirationDate)
+        val expirationDateRecognizer =
+            DigitRecognizer(pattern = "xx/xx") { expirationDate ->
+                recognizedExpirationDate = expirationDate
+                recognizedCardNumber?.let { cardNumber ->
+                    onFrontSideCardRecognized.invoke(cardNumber, expirationDate)
+                }
+                Log.d("JET_TAG", "\n\n\n\n\nbest match: $recognizedExpirationDate")
             }
-            Log.d("JET_TAG", "\n\n\n\n\nbest match: $recognizedExpirationDate")
-        }
-        val verificationNumberRecognizer = DigitRecognizer(pattern = "xxx") { verificationNumber ->
-            if (recognizedCardNumber == null && recognizedExpirationDate == null) {
-                onBackSideCardRecognized.invoke(verificationNumber)
+        val verificationNumberRecognizer =
+            DigitRecognizer(pattern = "xxx") { verificationNumber ->
+                if (recognizedCardNumber == null && recognizedExpirationDate == null) {
+                    onBackSideCardRecognized.invoke(verificationNumber)
+                }
+                Log.d("JET_TAG", "\n\n\n\n\nbest match: $recognizedExpirationDate")
             }
-            Log.d("JET_TAG", "\n\n\n\n\nbest match: $recognizedExpirationDate")
-        }
 
         cameraController.setEnabledUseCases(CameraController.IMAGE_ANALYSIS)
         cameraController.bindToLifecycle(lifecycleOwner)
@@ -72,7 +74,7 @@ internal fun UnsafeCardRecognizer(
             MlKitAnalyzer(
                 listOf(textScanner),
                 CameraController.COORDINATE_SYSTEM_VIEW_REFERENCED,
-                cameraExecutor
+                cameraExecutor,
             ) { result ->
                 val text = result.getValue(textScanner)
                 text?.textBlocks?.forEach { textBlock ->
@@ -80,7 +82,7 @@ internal fun UnsafeCardRecognizer(
                     expirationDateRecognizer.feed(textBlock.text.filterNot { it.isLetter() })
                     verificationNumberRecognizer.feed(textBlock.text)
                 }
-            }
+            },
         )
 
         cameraView.controller = cameraController
@@ -94,7 +96,6 @@ internal fun UnsafeCardRecognizer(
     }
 
     Box(modifier = modifier.background(Color.Black)) {
-
         AndroidView(factory = { cameraView }, modifier = Modifier.fillMaxSize())
     }
 }

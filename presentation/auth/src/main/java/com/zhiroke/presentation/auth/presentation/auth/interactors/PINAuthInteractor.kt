@@ -8,13 +8,18 @@ import com.zhiroke.presentation.auth.presentation.auth.AuthEvent
 import com.zhiroke.presentation.auth.presentation.auth.AuthState
 
 internal class PINAuthInteractor(
-    private val userDataRepository: UserDataRepository
+    private val userDataRepository: UserDataRepository,
 ) : SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): BaseEvent {
-        if (state.loginState.pin.length != 4 || state.screenStatus != AuthState.AuthScreenStatus.LOG_IN) return AuthEvent.None
+        if (
+            state.loginState.pin.length != 4 ||
+                state.screenStatus != AuthState.AuthScreenStatus.LOG_IN
+        )
+            return AuthEvent.None
         val unlockTimeInMillis = userDataRepository.getUnlockTime()
-        if (unlockTimeInMillis != null && unlockTimeInMillis > System.currentTimeMillis()) return AuthEvent.None
+        if (unlockTimeInMillis != null && unlockTimeInMillis > System.currentTimeMillis())
+            return AuthEvent.None
 
         return if (state.loginState.pin == state.loginState.loadedPIN) {
             AuthEvent.SucceededToAuth

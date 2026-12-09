@@ -9,14 +9,10 @@ import androidx.compose.ui.Modifier
 import com.zhiroke.core.theme.color.Gray
 import com.zhiroke.core.theme.demensions.dp_24
 
-
 @Composable
 internal fun AuthorizedSignatureStripe(modifier: Modifier = Modifier) {
 
     Spacer(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(dp_24)
-            .background(Gray)
+        modifier = modifier.fillMaxWidth().height(dp_24).background(Gray),
     )
 }

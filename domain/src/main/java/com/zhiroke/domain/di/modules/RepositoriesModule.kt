@@ -8,10 +8,7 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
-
 fun repositoriesModule() = module {
-
     singleOf(::BankCardRepositoryImpl) { bind<BankCardRepository>() }
     singleOf(::UserDataRepositoryImpl) { bind<UserDataRepository>() }
-
 }

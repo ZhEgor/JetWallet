@@ -24,7 +24,6 @@ import com.zhiroke.presentation.mywallet.R
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.EditableBankCard
 import com.zhiroke.presentation.mywallet.utils.*
 
-
 internal class EditBankCardCallbacks(
     val onNumberChange: (String) -> Unit,
     val onExpirationDateChange: (String) -> Unit,
@@ -47,19 +46,20 @@ internal fun EditableCardPage(
 
     ScrollableColumn(
         modifier = modifier,
-        verticalArrangement = Arrangement.SpaceBetween
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
-
         Column {
-
-            EditableBankCard(bankCard = bankCard, isFrontSide = isFrontSide, onPhotoUriChange = editBankCardCallbacks.onPhotoUriChange)
+            EditableBankCard(
+                bankCard = bankCard,
+                isFrontSide = isFrontSide,
+                onPhotoUriChange = editBankCardCallbacks.onPhotoUriChange,
+            )
 
             Spacer(modifier = Modifier.height(dp_16))
 
             OutlinedTextField(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .onFocusChanged {
+                modifier =
+                    Modifier.fillMaxWidth().onFocusChanged {
                         if (it.isFocused) isFrontSide = true
                     },
                 value = bankCard.number,
@@ -68,20 +68,23 @@ internal fun EditableCardPage(
                     Text(text = stringResource(id = R.string.card_number_label))
                 },
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Next
-                ),
-                keyboardActions = KeyboardActions(onNext = {
-                    localFocusManager.moveFocus(FocusDirection.Down)
-                }),
-                isError = !bankCard.number.isNumberValid()
+                keyboardOptions =
+                    KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        imeAction = ImeAction.Next,
+                    ),
+                keyboardActions =
+                    KeyboardActions(
+                        onNext = {
+                            localFocusManager.moveFocus(FocusDirection.Down)
+                        },
+                    ),
+                isError = !bankCard.number.isNumberValid(),
             )
 
             OutlinedTextField(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .onFocusChanged {
+                modifier =
+                    Modifier.fillMaxWidth().onFocusChanged {
                         if (it.isFocused) isFrontSide = true
                     },
                 value = bankCard.expirationDate,
@@ -90,20 +93,23 @@ internal fun EditableCardPage(
                     Text(text = stringResource(id = R.string.expiration_date_label))
                 },
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Next
-                ),
-                keyboardActions = KeyboardActions(onNext = {
-                    localFocusManager.moveFocus(FocusDirection.Down)
-                }),
-                isError = !bankCard.expirationDate.isExpirationDateValid()
+                keyboardOptions =
+                    KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        imeAction = ImeAction.Next,
+                    ),
+                keyboardActions =
+                    KeyboardActions(
+                        onNext = {
+                            localFocusManager.moveFocus(FocusDirection.Down)
+                        },
+                    ),
+                isError = !bankCard.expirationDate.isExpirationDateValid(),
             )
 
             OutlinedTextField(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .onFocusChanged {
+                modifier =
+                    Modifier.fillMaxWidth().onFocusChanged {
                         if (it.isFocused) isFrontSide = true
                     },
                 value = bankCard.cardholderName,
@@ -112,20 +118,23 @@ internal fun EditableCardPage(
                     Text(text = stringResource(id = R.string.cardholder_name_label))
                 },
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.Words,
-                    imeAction = ImeAction.Next
-                ),
-                keyboardActions = KeyboardActions(onNext = {
-                    localFocusManager.moveFocus(FocusDirection.Down)
-                }),
-                isError = !bankCard.cardholderName.isCardholderNameValid()
+                keyboardOptions =
+                    KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Words,
+                        imeAction = ImeAction.Next,
+                    ),
+                keyboardActions =
+                    KeyboardActions(
+                        onNext = {
+                            localFocusManager.moveFocus(FocusDirection.Down)
+                        },
+                    ),
+                isError = !bankCard.cardholderName.isCardholderNameValid(),
             )
 
             OutlinedTextField(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .onFocusChanged {
+                modifier =
+                    Modifier.fillMaxWidth().onFocusChanged {
                         if (it.isFocused) isFrontSide = false
                     },
                 value = bankCard.verificationNumber,
@@ -134,12 +143,13 @@ internal fun EditableCardPage(
                     Text(text = stringResource(id = R.string.verification_number_label))
                 },
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
-                ),
+                keyboardOptions =
+                    KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        imeAction = ImeAction.Done,
+                    ),
                 keyboardActions = KeyboardActions(onDone = { onDone.invoke() }),
-                isError = !bankCard.verificationNumber.isVerificationNumberValid()
+                isError = !bankCard.verificationNumber.isVerificationNumberValid(),
             )
 
             Spacer(modifier = Modifier.height(dp_16))
@@ -149,7 +159,7 @@ internal fun EditableCardPage(
             modifier = Modifier.fillMaxWidth(),
             textResId = R.string.edit_card_popup_button_save,
             onClick = onDone,
-            enabled = bankCard.isValid()
+            enabled = bankCard.isValid(),
         )
     }
 }

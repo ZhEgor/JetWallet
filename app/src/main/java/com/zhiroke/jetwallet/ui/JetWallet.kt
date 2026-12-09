@@ -10,7 +10,6 @@ import com.zhiroke.core.navigation.utils.attachNavController
 import com.zhiroke.jetwallet.navigation.NavigationGraph
 import com.zhiroke.jetwallet.ui.theme.JetWalletTheme
 
-
 @Composable
 internal fun JetWallet() {
     val navController = rememberNavController()
@@ -20,7 +19,7 @@ internal fun JetWallet() {
         // A surface container using the 'background' color from the theme
         Surface(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            color = MaterialTheme.colorScheme.background,
         ) {
             NavigationGraph(navController = navController)
         }

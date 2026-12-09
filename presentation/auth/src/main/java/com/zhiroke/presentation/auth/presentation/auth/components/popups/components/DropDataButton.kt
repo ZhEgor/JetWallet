@@ -11,22 +11,22 @@ import com.zhiroke.presentation.auth.presentation.auth.components.buttons.TextBu
 @Composable
 internal fun DropDataButton(
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
 
-    val colors = ButtonDefaults.buttonColors(
-        contentColor = MaterialColor.onError,
-        containerColor = MaterialColor.error,
-        disabledContentColor = MaterialColor.onError.copy(alpha = 0.58f),
-        disabledContainerColor = MaterialColor.error.copy(alpha = 0.22f)
-    )
+    val colors =
+        ButtonDefaults.buttonColors(
+            contentColor = MaterialColor.onError,
+            containerColor = MaterialColor.error,
+            disabledContentColor = MaterialColor.onError.copy(alpha = 0.58f),
+            disabledContainerColor = MaterialColor.error.copy(alpha = 0.22f),
+        )
 
     TextButtonWithTimer(
         modifier = modifier,
         text = stringResource(id = R.string.button_drop_data_confirm),
         durationInSeconds = 15,
         colors = colors,
-        onClick = onClick
+        onClick = onClick,
     )
 }
-

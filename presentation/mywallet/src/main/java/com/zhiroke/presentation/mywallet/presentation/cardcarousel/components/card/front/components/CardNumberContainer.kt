@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.common.CardTextContainer
 
-
 @Composable
 internal fun CardNumberContainer(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 
@@ -24,6 +23,7 @@ internal fun CardNumberText(modifier: Modifier = Modifier, number: String) {
 private fun String.toCardNumberFormat(): String {
     val multiplier = 4
     return this.mapIndexed { index, char ->
-        if (index % multiplier == 0 && index != 0) "  $char" else char
-    }.joinToString("")
+            if (index % multiplier == 0 && index != 0) "  $char" else char
+        }
+        .joinToString("")
 }

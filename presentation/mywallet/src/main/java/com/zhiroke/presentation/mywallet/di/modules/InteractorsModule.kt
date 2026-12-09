@@ -7,12 +7,9 @@ import com.zhiroke.presentation.mywallet.presentation.cardcarousel.interactors.S
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
-
 internal fun interactorsModule() = module {
-
     factoryOf(::LoadCardsInteractor)
     factoryOf(::AddCardInteractor)
     factoryOf(::SaveCardInteractor)
     factoryOf(::DeleteCardInteractor)
-
 }

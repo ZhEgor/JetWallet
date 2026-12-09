@@ -8,10 +8,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import com.zhiroke.core.cardrecognition.composable.CardRecognizer
 import com.zhiroke.core.components.card.EuropeanCardRatioContainer
 import com.zhiroke.core.theme.utils.MaterialShapes
-import com.zhiroke.core.cardrecognition.composable.CardRecognizer
-
 
 @Composable
 fun CardRecognizerPage(
@@ -19,16 +18,14 @@ fun CardRecognizerPage(
     forceToLeaveComposition: Boolean,
     onReturnToPreviousPage: () -> Unit,
     onFrontSideCardRecognized: (cardNumber: String, expirationDate: String) -> Unit,
-    onBackSideCardRecognized: (verificationNumber: String) -> Unit
+    onBackSideCardRecognized: (verificationNumber: String) -> Unit,
 ) {
     Box(
         modifier = modifier,
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         EuropeanCardRatioContainer(
-            modifier = Modifier
-                .clip(shape = MaterialShapes.medium)
-                .background(color = Color.Black)
+            modifier = Modifier.clip(shape = MaterialShapes.medium).background(color = Color.Black),
         ) {
 
             /* Current page doesn't leave composition, after changing paging to the previous one,
@@ -39,7 +36,7 @@ fun CardRecognizerPage(
                     modifier = Modifier.fillMaxSize(),
                     onDismissRequest = onReturnToPreviousPage,
                     onFrontSideCardRecognized = onFrontSideCardRecognized,
-                    onBackSideCardRecognized = onBackSideCardRecognized
+                    onBackSideCardRecognized = onBackSideCardRecognized,
                 )
             }
         }

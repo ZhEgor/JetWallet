@@ -17,26 +17,44 @@ data class BankCard(
 
     companion object {
 
-        fun empty() = BankCard(id = "", number = "", cardholderName = "", expirationDate = "", verificationNumber = "", skinUri = null)
+        fun empty() =
+            BankCard(
+                id = "",
+                number = "",
+                cardholderName = "",
+                expirationDate = "",
+                verificationNumber = "",
+                skinUri = null,
+            )
 
-        fun dummy() = BankCard(id = "1", number = "1234123412341234", cardholderName = "Egor Zhir", expirationDate = "1212", verificationNumber = "123", skinUri = null)
+        fun dummy() =
+            BankCard(
+                id = "1",
+                number = "1234123412341234",
+                cardholderName = "Egor Zhir",
+                expirationDate = "1212",
+                verificationNumber = "123",
+                skinUri = null,
+            )
     }
 }
 
-internal fun BankCard.toLocal() = BankCardLocal(
-    id = id,
-    number = number,
-    cardholderName = cardholderName,
-    expirationDate = expirationDate,
-    verificationNumber = verificationNumber,
-    skinUri = skinUri?.toString(),
-)
+internal fun BankCard.toLocal() =
+    BankCardLocal(
+        id = id,
+        number = number,
+        cardholderName = cardholderName,
+        expirationDate = expirationDate,
+        verificationNumber = verificationNumber,
+        skinUri = skinUri?.toString(),
+    )
 
-internal fun BankCardLocal.toUi() = BankCard(
-    id = id,
-    number = number,
-    cardholderName = cardholderName,
-    expirationDate = expirationDate,
-    verificationNumber = verificationNumber,
-    skinUri = skinUri?.toUri()
-)
+internal fun BankCardLocal.toUi() =
+    BankCard(
+        id = id,
+        number = number,
+        cardholderName = cardholderName,
+        expirationDate = expirationDate,
+        verificationNumber = verificationNumber,
+        skinUri = skinUri?.toUri(),
+    )

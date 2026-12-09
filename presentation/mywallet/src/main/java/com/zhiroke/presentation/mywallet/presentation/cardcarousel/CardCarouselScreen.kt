@@ -20,7 +20,6 @@ import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.po
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.popups.EditCardPopUp
 import org.koin.androidx.compose.koinViewModel
 
-
 @Composable
 fun CardCarouselRoute() {
 
@@ -33,9 +32,9 @@ private fun CardCarouselScreen(viewModel: CardCarouselViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Box(modifier = Modifier.fillMaxSize()) {
-
-        when(state.cardsState) {
-            is CardsState.Loaded -> CardsAreLoaded(viewModel, state = state.cardsState as CardsState.Loaded)
+        when (state.cardsState) {
+            is CardsState.Loaded ->
+                CardsAreLoaded(viewModel, state = state.cardsState as CardsState.Loaded)
             CardsState.Loading -> CardsAreLoading()
             CardsState.Empty -> CardsAreEmpty()
         }
@@ -45,7 +44,7 @@ private fun CardCarouselScreen(viewModel: CardCarouselViewModel) {
         AddCardPopUp(
             popUpState = state.addCardPopUp,
             onHide = viewModel::hideAddPopUp,
-            onAddClick = viewModel::addBankCard
+            onAddClick = viewModel::addBankCard,
         )
 
         state.cardToEdit?.let { bankCard ->
@@ -53,7 +52,7 @@ private fun CardCarouselScreen(viewModel: CardCarouselViewModel) {
                 popUpState = state.editCardPopUp,
                 bankCard = bankCard,
                 onHide = viewModel::hideEditPopUp,
-                onSaveClick = viewModel::saveBankCard
+                onSaveClick = viewModel::saveBankCard,
             )
         }
     }
@@ -63,23 +62,20 @@ private fun CardCarouselScreen(viewModel: CardCarouselViewModel) {
 @Composable
 private fun CardsAreLoaded(
     viewModel: CardCarouselViewModel,
-    state: CardsState.Loaded
+    state: CardsState.Loaded,
 ) {
 
     val context = LocalContext.current
 
     HorizontalPagerWithTransition(
-        modifier = Modifier
-            .fillMaxWidth()
-            .wrapContentHeight(),
-        count = state.cards.size
+        modifier = Modifier.fillMaxWidth().wrapContentHeight(),
+        count = state.cards.size,
     ) { page ->
-
         BankCard(
             card = state.cards[page],
             onCopy = context::copyToClipboardWithVibration,
             onEditClick = viewModel::showEditPopUp,
-            onDeleteClick = viewModel::deleteBankCard
+            onDeleteClick = viewModel::deleteBankCard,
         )
     }
 }
@@ -89,12 +85,9 @@ private fun CardsAreLoaded(
 private fun CardsAreLoading() {
 
     HorizontalPagerWithTransition(
-        modifier = Modifier
-            .fillMaxWidth()
-            .wrapContentHeight(),
-        count = 1
+        modifier = Modifier.fillMaxWidth().wrapContentHeight(),
+        count = 1,
     ) {
-
         ShimmeringBankCard()
     }
 }
@@ -103,12 +96,9 @@ private fun CardsAreLoading() {
 private fun CardsAreEmpty() {
 
     EmptyBankCard(
-        modifier = Modifier
-            .wrapContentSize()
-            .padding(horizontal = dp_16, vertical = dp_32),
+        modifier = Modifier.wrapContentSize().padding(horizontal = dp_16, vertical = dp_32),
     )
 }
-
 
 @Preview
 @Composable

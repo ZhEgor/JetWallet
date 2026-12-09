@@ -8,29 +8,30 @@ import com.zhiroke.presentation.mywallet.presentation.cardcarousel.CardCarouselE
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.CardCarouselState
 import java.util.*
 
-
 internal class AddCardInteractor(private val bankCardRepository: BankCardRepository) :
     SuspendableInteractor<CardCarouselState, CardCarouselEvent>, SuspendableErrorInteractor {
 
-    override suspend fun invoke(state: CardCarouselState, event: CardCarouselEvent) = tryCatch(
-        onFailureHandler = { e ->
-            CardCarouselEvent.FailedToLoadCards(errorMessage = e.message)
+    override suspend fun invoke(state: CardCarouselState, event: CardCarouselEvent) =
+        tryCatch(
+            onFailureHandler = { e ->
+                CardCarouselEvent.FailedToLoadCards(errorMessage = e.message)
+            },
+        ) {
+            val rawBankCard = (event as CardCarouselEvent.AddCard).bankCard
+
+            val bankCard =
+                BankCard(
+                    id = UUID.randomUUID().toString(),
+                    number = rawBankCard.number,
+                    cardholderName = rawBankCard.cardholderName.trim(),
+                    expirationDate = rawBankCard.expirationDate,
+                    verificationNumber = rawBankCard.verificationNumber,
+                    skinUri = rawBankCard.skinUri,
+                )
+
+            bankCardRepository.addBankCard(bankCard = bankCard)
+            CardCarouselEvent.AddedCardSuccessfully
         }
-    ) {
-        val rawBankCard = (event as CardCarouselEvent.AddCard).bankCard
-
-        val bankCard = BankCard(
-            id = UUID.randomUUID().toString(),
-            number = rawBankCard.number,
-            cardholderName = rawBankCard.cardholderName.trim(),
-            expirationDate = rawBankCard.expirationDate,
-            verificationNumber = rawBankCard.verificationNumber,
-            skinUri = rawBankCard.skinUri
-        )
-
-        bankCardRepository.addBankCard(bankCard = bankCard)
-        CardCarouselEvent.AddedCardSuccessfully
-    }
 
     override fun canHandle(event: CardCarouselEvent) = event is CardCarouselEvent.AddCard
 }

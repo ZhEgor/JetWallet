@@ -12,4 +12,3 @@ interface UserDataRepository {
 
     suspend fun dropData()
 }
-

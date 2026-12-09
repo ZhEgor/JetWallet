@@ -8,7 +8,7 @@ import com.zhiroke.presentation.auth.presentation.auth.AuthEvent
 import com.zhiroke.presentation.auth.presentation.auth.AuthState
 
 internal class GetUnlockPINTimeInteractor(
-    private val userDataRepository: UserDataRepository
+    private val userDataRepository: UserDataRepository,
 ) : SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): BaseEvent {

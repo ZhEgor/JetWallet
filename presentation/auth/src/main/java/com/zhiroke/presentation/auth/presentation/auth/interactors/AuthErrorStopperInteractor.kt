@@ -7,7 +7,8 @@ import com.zhiroke.presentation.auth.presentation.auth.AuthEvent
 import com.zhiroke.presentation.auth.presentation.auth.AuthState
 import kotlinx.coroutines.delay
 
-internal class AuthErrorStopperInteractor : SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
+internal class AuthErrorStopperInteractor :
+    SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): BaseEvent {
         if (event !is AuthEvent.Error || event.errorMessage == null) return AuthEvent.None

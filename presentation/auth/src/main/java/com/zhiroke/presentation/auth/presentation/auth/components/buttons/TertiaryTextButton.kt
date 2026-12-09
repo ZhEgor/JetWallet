@@ -16,15 +16,16 @@ fun TertiaryTextButton(
     @StringRes resId: Int,
     fontSize: TextUnit,
     enabled: Boolean = true,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
 
-    val buttonColors = ButtonDefaults.buttonColors(
-        containerColor = MaterialColor.tertiary,
-        contentColor = MaterialColor.onTertiary,
-        disabledContainerColor = MaterialColor.tertiary.copy(alpha = 0.12f),
-        disabledContentColor = MaterialColor.onTertiary.copy(alpha = 0.38f)
-    )
+    val buttonColors =
+        ButtonDefaults.buttonColors(
+            containerColor = MaterialColor.tertiary,
+            contentColor = MaterialColor.onTertiary,
+            disabledContainerColor = MaterialColor.tertiary.copy(alpha = 0.12f),
+            disabledContentColor = MaterialColor.onTertiary.copy(alpha = 0.38f),
+        )
 
     TextButton(
         modifier = modifier,
@@ -32,7 +33,6 @@ fun TertiaryTextButton(
         enabled = enabled,
         onClick = onClick,
     ) {
-
         Text(text = stringResource(id = resId), fontSize = fontSize)
     }
 }

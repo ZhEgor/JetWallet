@@ -14,20 +14,19 @@ import com.zhiroke.core.theme.demensions.dp_64
 internal fun PINField(
     modifier: Modifier,
     pin: String,
-    visible: Boolean
+    visible: Boolean,
 ) {
 
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(dp_16)
+        horizontalArrangement = Arrangement.spacedBy(dp_16),
     ) {
-
         repeat(4) { index ->
             PINCharacterItem(
                 modifier = Modifier.size(width = dp_32, height = dp_64),
                 char = pin.getOrNull(index),
                 textFontSize = MaterialTheme.typography.titleLarge.fontSize,
-                visible = visible
+                visible = visible,
             )
         }
     }

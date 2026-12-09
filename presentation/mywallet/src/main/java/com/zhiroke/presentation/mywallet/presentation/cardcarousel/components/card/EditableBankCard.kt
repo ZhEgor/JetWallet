@@ -21,30 +21,36 @@ import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.ca
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.front.ImmutableFrontSideCard
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.cardwrapper.RotatingCardWrapper
 
-
 @Composable
-internal fun EditableBankCard(bankCard: BankCard, isFrontSide: Boolean, onPhotoUriChange: (Uri?) -> Unit) {
+internal fun EditableBankCard(
+    bankCard: BankCard,
+    isFrontSide: Boolean,
+    onPhotoUriChange: (Uri?) -> Unit,
+) {
 
     val context = LocalContext.current
-    val singlePhotoPickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia() ,
-        onResult = { uri ->
-            uri?.let {
-                val flag = Intent.FLAG_GRANT_READ_URI_PERMISSION 
-                context.contentResolver.takePersistableUriPermission(it, flag)
-            }
-            onPhotoUriChange.invoke(uri)
-        }
-    )
+    val singlePhotoPickerLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.PickVisualMedia(),
+            onResult = { uri ->
+                uri?.let {
+                    val flag = Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    context.contentResolver.takePersistableUriPermission(it, flag)
+                }
+                onPhotoUriChange.invoke(uri)
+            },
+        )
 
     RotatingCardWrapper(initialIsFrontSide = isFrontSide) { _isFrontSide ->
-
         if (_isFrontSide) {
             ImmutableFrontSideCard(bankCard = bankCard) {
-
                 if (bankCard.skinUri == null) {
                     PickSkinButton {
-                        singlePhotoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        singlePhotoPickerLauncher.launch(
+                            PickVisualMediaRequest(
+                                ActivityResultContracts.PickVisualMedia.ImageOnly,
+                            ),
+                        )
                     }
                 } else {
                     DeleteSkinButton {
@@ -62,12 +68,11 @@ internal fun EditableBankCard(bankCard: BankCard, isFrontSide: Boolean, onPhotoU
 private fun PickSkinButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 
     IconButton(modifier = modifier, onClick = onClick) {
-
         Icon(
             modifier = Modifier.size(dp_24),
             imageVector = Icons.Rounded.AddPhotoAlternate,
             contentDescription = null,
-            tint = MaterialColor.primary
+            tint = MaterialColor.primary,
         )
     }
 }
@@ -76,12 +81,11 @@ private fun PickSkinButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 private fun DeleteSkinButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 
     IconButton(modifier = modifier, onClick = onClick) {
-
         Icon(
             modifier = Modifier.size(dp_24),
             imageVector = Icons.Rounded.Close,
             contentDescription = null,
-            tint = MaterialColor.primary
+            tint = MaterialColor.primary,
         )
     }
 }

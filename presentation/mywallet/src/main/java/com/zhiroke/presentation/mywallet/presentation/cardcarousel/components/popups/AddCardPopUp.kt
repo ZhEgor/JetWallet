@@ -16,31 +16,29 @@ import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.po
 import com.zhiroke.presentation.mywallet.utils.isValid
 import kotlinx.coroutines.launch
 
-
-/**
- * PS: Sequence of displaying a page will be the same
- */
+/** PS: Sequence of displaying a page will be the same */
 private enum class CardEditMode {
-    Manual, Scanner
+    Manual,
+    Scanner,
 }
 
 @OptIn(ExperimentalPagerApi::class)
 @Composable
-internal fun AddCardPopUp(popUpState: PopUpState, onHide: () -> Unit, onAddClick: (BankCard) -> Unit) {
+internal fun AddCardPopUp(
+    popUpState: PopUpState,
+    onHide: () -> Unit,
+    onAddClick: (BankCard) -> Unit,
+) {
 
     var bankCardState by remember { mutableStateOf(BankCard.empty()) }
     val pagerState = rememberPagerState(initialPage = CardEditMode.Manual.ordinal)
     val scope = rememberCoroutineScope()
 
     PopUp(popUpState = popUpState, onHide = onHide) {
-
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = dp_16),
-            verticalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier.fillMaxSize().padding(bottom = dp_16),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-
             HorizontalPager(
                 modifier = Modifier.weight(weight = 1f),
                 state = pagerState,
@@ -48,58 +46,73 @@ internal fun AddCardPopUp(popUpState: PopUpState, onHide: () -> Unit, onAddClick
                 itemSpacing = dp_16,
                 contentPadding = PaddingValues(horizontal = dp_16),
             ) { page ->
+                when (page) {
+                    CardEditMode.Manual.ordinal ->
+                        EditableCardPage(
+                            modifier = Modifier.fillMaxSize(),
+                            bankCard = bankCardState,
+                            editBankCardCallbacks =
+                                EditBankCardCallbacks(
+                                    onNumberChange = { value ->
+                                        bankCardState = bankCardState.copy(number = value)
+                                    },
+                                    onExpirationDateChange = { value ->
+                                        bankCardState = bankCardState.copy(expirationDate = value)
+                                    },
+                                    onCardholderChange = { value ->
+                                        bankCardState = bankCardState.copy(cardholderName = value)
+                                    },
+                                    onVerificationNumberChange = { value ->
+                                        bankCardState =
+                                            bankCardState.copy(verificationNumber = value)
+                                    },
+                                    onPhotoUriChange = { value ->
+                                        bankCardState = bankCardState.copy(skinUri = value)
+                                    },
+                                ),
+                            onDone = {
+                                if (!bankCardState.isValid()) return@EditableCardPage
+                                onHide.invoke()
+                                onAddClick.invoke(bankCardState)
+                                bankCardState = BankCard.empty()
+                            },
+                        )
 
-                when(page) {
-
-                    CardEditMode.Manual.ordinal -> EditableCardPage(
-                        modifier = Modifier.fillMaxSize(),
-                        bankCard = bankCardState,
-                        editBankCardCallbacks = EditBankCardCallbacks(
-                            onNumberChange = { value ->
-                                bankCardState = bankCardState.copy(number = value)
+                    CardEditMode.Scanner.ordinal ->
+                        CardRecognizerPage(
+                            modifier = Modifier.fillMaxSize(),
+                            forceToLeaveComposition =
+                                !(pagerState.currentPage == CardEditMode.Scanner.ordinal &&
+                                    popUpState.isShown),
+                            onReturnToPreviousPage = {
+                                scope.launch {
+                                    pagerState.animateScrollToPage(
+                                        page = CardEditMode.Manual.ordinal,
+                                    )
+                                }
                             },
-                            onExpirationDateChange = { value ->
-                                bankCardState = bankCardState.copy(expirationDate = value)
+                            onFrontSideCardRecognized = { cardNumber, expirationDate ->
+                                bankCardState =
+                                    bankCardState.copy(
+                                        number = cardNumber,
+                                        expirationDate = expirationDate,
+                                    )
+                                scope.launch {
+                                    pagerState.animateScrollToPage(
+                                        page = CardEditMode.Manual.ordinal,
+                                    )
+                                }
                             },
-                            onCardholderChange = { value ->
-                                bankCardState = bankCardState.copy(cardholderName = value)
+                            onBackSideCardRecognized = { verificationNumber ->
+                                bankCardState =
+                                    bankCardState.copy(verificationNumber = verificationNumber)
+                                scope.launch {
+                                    pagerState.animateScrollToPage(
+                                        page = CardEditMode.Manual.ordinal,
+                                    )
+                                }
                             },
-                            onVerificationNumberChange = { value ->
-                                bankCardState = bankCardState.copy(verificationNumber = value)
-                            },
-                            onPhotoUriChange = { value ->
-                                bankCardState = bankCardState.copy(skinUri = value)
-                            }
-                        ),
-                        onDone = {
-                            if (!bankCardState.isValid()) return@EditableCardPage
-                            onHide.invoke()
-                            onAddClick.invoke(bankCardState)
-                            bankCardState = BankCard.empty()
-                        }
-                    )
-
-                    CardEditMode.Scanner.ordinal -> CardRecognizerPage(
-                        modifier = Modifier.fillMaxSize(),
-                        forceToLeaveComposition = !(pagerState.currentPage == CardEditMode.Scanner.ordinal && popUpState.isShown),
-                        onReturnToPreviousPage = {
-                            scope.launch {
-                                pagerState.animateScrollToPage(page = CardEditMode.Manual.ordinal)
-                            }
-                        },
-                        onFrontSideCardRecognized = { cardNumber, expirationDate ->
-                            bankCardState = bankCardState.copy(number = cardNumber, expirationDate = expirationDate)
-                            scope.launch {
-                                pagerState.animateScrollToPage(page = CardEditMode.Manual.ordinal)
-                            }
-                        },
-                        onBackSideCardRecognized = { verificationNumber ->
-                            bankCardState = bankCardState.copy(verificationNumber = verificationNumber)
-                            scope.launch {
-                                pagerState.animateScrollToPage(page = CardEditMode.Manual.ordinal)
-                            }
-                        }
-                    )
+                        )
                 }
             }
         }

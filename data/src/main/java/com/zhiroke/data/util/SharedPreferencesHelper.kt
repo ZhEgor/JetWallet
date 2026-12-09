@@ -21,7 +21,7 @@ internal inline fun SharedPreferences.edit(operation: (SharedPreferences.Editor)
 
 internal inline operator fun <reified T : Any?> SharedPreferences.get(
     key: String,
-    defaultValue: T? = null
+    defaultValue: T? = null,
 ): T {
     return when (T::class) {
         String::class -> getString(key, defaultValue as? String) as T

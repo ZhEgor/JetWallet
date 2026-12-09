@@ -21,17 +21,22 @@ import org.junit.runner.RunWith
 class WalletDatabaseTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val passwordProvider = PasswordProvider(context = context, keyStoreHelper = KeyStoreHelper())
-    private val securedDatabase = provideWalletRoomDatabase(
-        context = context,
-        passwordProvider = passwordProvider
-    )
+    private val passwordProvider =
+        PasswordProvider(context = context, keyStoreHelper = KeyStoreHelper())
+    private val securedDatabase =
+        provideWalletRoomDatabase(
+            context = context,
+            passwordProvider = passwordProvider,
+        )
 
     @Test
     fun reading_of_encrypted_data_failed() {
         val securedBankCardDao = securedDatabase.getBankCardDao()
-        val commonBankCardDao = Room.databaseBuilder(context, WalletDatabase::class.java, WALLET_DATABASE_NAME).build().getBankCardDao()
-        val bankCard = BankCardLocal("1", "1", "1", "1","1", "1")
+        val commonBankCardDao =
+            Room.databaseBuilder(context, WalletDatabase::class.java, WALLET_DATABASE_NAME)
+                .build()
+                .getBankCardDao()
+        val bankCard = BankCardLocal("1", "1", "1", "1", "1", "1")
         runBlocking {
             securedBankCardDao.insert(entity = bankCard)
             commonBankCardDao.readAll().firstOrNull()?.forEach { readBankCard ->
@@ -47,7 +52,7 @@ class WalletDatabaseTest {
     @Test
     fun reading_of_decrypted_data_succeeded() {
         val securedBankCardDao = securedDatabase.getBankCardDao()
-        val bankCard = BankCardLocal("2", "2", "2", "2","2", "2")
+        val bankCard = BankCardLocal("2", "2", "2", "2", "2", "2")
         runBlocking {
             securedBankCardDao.insert(entity = bankCard)
             val list = securedBankCardDao.readAll().firstOrNull()

@@ -12,20 +12,23 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 
-
-internal class LoadCardsInteractor(private val bankCardRepository: BankCardRepository)
-    : SubscriptionInteractor<CardCarouselState, CardCarouselEvent>, SubscriptionErrorInteractor {
+internal class LoadCardsInteractor(private val bankCardRepository: BankCardRepository) :
+    SubscriptionInteractor<CardCarouselState, CardCarouselEvent>, SubscriptionErrorInteractor {
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    override suspend fun invoke(state: CardCarouselState, event: CardCarouselEvent): Flow<BaseEvent> = tryCatch(
-        onFailureHandler = { e ->
-            CardCarouselEvent.FailedToLoadCards(errorMessage = e.message)
+    override suspend fun invoke(
+        state: CardCarouselState,
+        event: CardCarouselEvent,
+    ): Flow<BaseEvent> =
+        tryCatch(
+            onFailureHandler = { e ->
+                CardCarouselEvent.FailedToLoadCards(errorMessage = e.message)
+            },
+        ) {
+            bankCardRepository.fetchAll().flatMapLatest { list ->
+                flowOf(CardCarouselEvent.LoadedCards(cards = list.toStableList()))
+            }
         }
-    ) {
-        bankCardRepository.fetchAll().flatMapLatest { list ->
-            flowOf(CardCarouselEvent.LoadedCards(cards = list.toStableList()))
-        }
-    }
 
     override fun canHandle(event: CardCarouselEvent) = event is CardCarouselEvent.LoadCards
 }

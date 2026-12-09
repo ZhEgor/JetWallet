@@ -2,7 +2,6 @@ package com.zhiroke.presentation.mywallet.utils
 
 import com.zhiroke.domain.models.BankCard
 
-
 internal fun String.isNumberValid(): Boolean {
     return length == 16 && all { it.isDigit() }
 }
@@ -21,7 +20,7 @@ internal fun String.isVerificationNumberValid(): Boolean {
 
 internal fun BankCard.isValid(): Boolean {
     return number.isNumberValid() &&
-            expirationDate.isExpirationDateValid() &&
-            cardholderName.isCardholderNameValid() &&
-            verificationNumber.isVerificationNumberValid()
+        expirationDate.isExpirationDateValid() &&
+        cardholderName.isCardholderNameValid() &&
+        verificationNumber.isVerificationNumberValid()
 }

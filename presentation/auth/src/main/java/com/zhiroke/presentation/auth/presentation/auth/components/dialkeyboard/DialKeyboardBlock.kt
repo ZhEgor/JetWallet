@@ -17,7 +17,7 @@ internal fun DialKeyboardBlock(
     modifier: Modifier,
     biometricAuthSupported: Boolean,
     onCommand: (PINKeyboardCommand) -> Unit,
-    onBioClick: (PINKeyboardCommand) -> Unit
+    onBioClick: (PINKeyboardCommand) -> Unit,
 ) {
 
     val padding = dp_24
@@ -27,90 +27,85 @@ internal fun DialKeyboardBlock(
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(padding),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-
         Row(horizontalArrangement = Arrangement.spacedBy(padding)) {
-
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "1",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
 
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "2",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
 
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "3",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(padding)) {
-
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "4",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
 
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "5",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
 
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "6",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(padding)) {
-
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "7",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
 
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "8",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
 
             DigitDialButton(
                 modifier = Modifier.size(buttonSize),
                 digit = "9",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(padding)) {
-
             if (biometricAuthSupported) {
                 IconDialButton(
                     modifier = Modifier.size(buttonSize),
                     resId = R.drawable.ic_fingerprint,
                     iconSize = dp_48,
                     command = PINKeyboardCommand.AuthWithBio,
-                    onClick = onBioClick
+                    onClick = onBioClick,
                 )
             } else {
                 Spacer(modifier = Modifier.size(buttonSize))
@@ -120,7 +115,7 @@ internal fun DialKeyboardBlock(
                 modifier = Modifier.size(buttonSize),
                 digit = "0",
                 fontSize = fontSize,
-                onClick = onCommand
+                onClick = onCommand,
             )
 
             IconDialButton(
@@ -128,7 +123,7 @@ internal fun DialKeyboardBlock(
                 resId = R.drawable.ic_backspace,
                 iconSize = dp_24,
                 command = PINKeyboardCommand.RemoveCharacter,
-                onClick = onCommand
+                onClick = onCommand,
             )
         }
     }

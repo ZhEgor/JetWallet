@@ -6,9 +6,11 @@ import androidx.compose.ui.Modifier
 import com.zhiroke.core.theme.utils.MaterialTypography
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.common.CardTextContainer
 
-
 @Composable
-internal fun ExpirationDateContainer(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+internal fun ExpirationDateContainer(
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
 
     CardTextContainer(modifier = modifier, content = content)
 }
@@ -19,12 +21,13 @@ internal fun ExpirationDateText(modifier: Modifier = Modifier, expirationDate: S
     Text(
         modifier = modifier,
         text = expirationDate.toExpirationDateFormat(),
-        style = MaterialTypography.titleMedium
+        style = MaterialTypography.titleMedium,
     )
 }
 
 private fun String.toExpirationDateFormat(): String {
     return this.mapIndexed { index, char ->
-        if (index == 2) "/$char" else char
-    }.joinToString("")
+            if (index == 2) "/$char" else char
+        }
+        .joinToString("")
 }

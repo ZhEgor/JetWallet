@@ -10,38 +10,39 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.IvParameterSpec
 
-
 class KeyStoreHelper {
 
     private val keyStore = KeyStore.getInstance(KEY_STORE_TYPE).apply { load(null) }
 
     private fun getEncryptionCipher(): Cipher {
-        return Cipher.getInstance("$ENCRYPTION_ALGORITHM/$ENCRYPTION_MODE/$ENCRYPTION_PADDING").apply {
-            init(
-                Cipher.ENCRYPT_MODE,
-                keyStore.getKey(
-                    alias = ALIAS,
-                    algorithm = ENCRYPTION_ALGORITHM,
-                    mode = ENCRYPTION_MODE,
-                    padding = ENCRYPTION_PADDING
-                ),
-            )
-        }
+        return Cipher.getInstance("$ENCRYPTION_ALGORITHM/$ENCRYPTION_MODE/$ENCRYPTION_PADDING")
+            .apply {
+                init(
+                    Cipher.ENCRYPT_MODE,
+                    keyStore.getKey(
+                        alias = ALIAS,
+                        algorithm = ENCRYPTION_ALGORITHM,
+                        mode = ENCRYPTION_MODE,
+                        padding = ENCRYPTION_PADDING,
+                    ),
+                )
+            }
     }
 
     private fun getDecryptionCipherForIv(iv: ByteArray): Cipher {
-        return Cipher.getInstance("$ENCRYPTION_ALGORITHM/$ENCRYPTION_MODE/$ENCRYPTION_PADDING").apply {
-            init(
-                Cipher.DECRYPT_MODE,
-                keyStore.getKey(
-                    alias = ALIAS,
-                    algorithm = ENCRYPTION_ALGORITHM,
-                    mode = ENCRYPTION_MODE,
-                    padding = ENCRYPTION_PADDING
-                ),
-                IvParameterSpec(iv)
-            )
-        }
+        return Cipher.getInstance("$ENCRYPTION_ALGORITHM/$ENCRYPTION_MODE/$ENCRYPTION_PADDING")
+            .apply {
+                init(
+                    Cipher.DECRYPT_MODE,
+                    keyStore.getKey(
+                        alias = ALIAS,
+                        algorithm = ENCRYPTION_ALGORITHM,
+                        mode = ENCRYPTION_MODE,
+                        padding = ENCRYPTION_PADDING,
+                    ),
+                    IvParameterSpec(iv),
+                )
+            }
     }
 
     fun encrypt(outputStream: OutputStream, bytes: ByteArray): ByteArray {
@@ -90,7 +91,7 @@ private fun KeyStore.getKey(
             alias = alias,
             algorithm = algorithm,
             mode = mode,
-            padding = padding
+            padding = padding,
         )
 }
 
@@ -100,14 +101,19 @@ private fun createDecryptEncryptKey(
     mode: String,
     padding: String,
 ): SecretKey {
-    return KeyGenerator.getInstance(algorithm).apply {
-        init(
-            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setRandomizedEncryptionRequired(true)
-                .setUserAuthenticationRequired(false)
-                .setEncryptionPaddings(padding)
-                .setBlockModes(mode)
-                .build()
-        )
-    }.generateKey()
+    return KeyGenerator.getInstance(algorithm)
+        .apply {
+            init(
+                KeyGenParameterSpec.Builder(
+                        alias,
+                        KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
+                    )
+                    .setRandomizedEncryptionRequired(true)
+                    .setUserAuthenticationRequired(false)
+                    .setEncryptionPaddings(padding)
+                    .setBlockModes(mode)
+                    .build(),
+            )
+        }
+        .generateKey()
 }

@@ -12,17 +12,23 @@ import com.zhiroke.presentation.auth.utils.managers.BiometricAuthManager
 
 internal class BiometricAuthInteractor(
     private val biometricAuthManager: BiometricAuthManager,
-    private val appContext: Context
+    private val appContext: Context,
 ) : SuspendableInteractor<AuthState, AuthEvent>, SuspendableErrorInteractor {
 
     override suspend fun invoke(state: AuthState, event: AuthEvent): BaseEvent {
-        if ((event as? AuthEvent.GetBioAuthSupportState)?.isSupported == false
-            || state.screenStatus != AuthState.AuthScreenStatus.LOG_IN
-            || !state.loginState.isPINUnlocked) return AuthEvent.None
+        if (
+            (event as? AuthEvent.GetBioAuthSupportState)?.isSupported == false ||
+                state.screenStatus != AuthState.AuthScreenStatus.LOG_IN ||
+                !state.loginState.isPINUnlocked
+        )
+            return AuthEvent.None
 
         return when (biometricAuthManager.auth()) {
             null -> AuthEvent.SucceededToAuth
-            BiometricPrompt.ERROR_LOCKOUT -> AuthEvent.Error(errorMessage = appContext.getString(R.string.error_to_many_attempts))
+            BiometricPrompt.ERROR_LOCKOUT ->
+                AuthEvent.Error(
+                    errorMessage = appContext.getString(R.string.error_to_many_attempts),
+                )
             else -> AuthEvent.None
         }
     }

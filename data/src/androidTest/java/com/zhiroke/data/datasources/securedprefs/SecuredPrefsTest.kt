@@ -15,10 +15,11 @@ class SecuredPrefsTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val encryptedSharedPreferences = provideEncryptedSharedPreferences(context)
-    private val sharedPreferences = context.getSharedPreferences(
-        "secured_user_prefs",
-        Context.MODE_PRIVATE
-    )
+    private val sharedPreferences =
+        context.getSharedPreferences(
+            "secured_user_prefs",
+            Context.MODE_PRIVATE,
+        )
 
     @Test
     fun reading_of_encrypted_data_failed() {

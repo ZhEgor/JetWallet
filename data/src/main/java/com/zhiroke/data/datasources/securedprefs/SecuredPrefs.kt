@@ -19,7 +19,7 @@ interface SecuredPrefs {
 }
 
 class SecuredPrefsImpl(
-    private val prefs: SharedPreferences
+    private val prefs: SharedPreferences,
 ) : SecuredPrefs {
 
     override suspend fun setUnlockTime(timeInMillis: Long) {
@@ -47,4 +47,3 @@ class SecuredPrefsImpl(
         const val PIN = "pin"
     }
 }
-

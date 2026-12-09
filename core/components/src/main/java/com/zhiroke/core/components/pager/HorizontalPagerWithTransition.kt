@@ -9,27 +9,23 @@ import com.google.accompanist.pager.*
 import com.zhiroke.core.theme.demensions.dp_2
 import com.zhiroke.core.theme.utils.MaterialColor
 
-
 @OptIn(ExperimentalPagerApi::class)
 @Composable
 fun HorizontalPagerWithTransition(
     modifier: Modifier = Modifier,
     count: Int,
-    content: @Composable PagerScope.(page: Int) -> Unit
+    content: @Composable PagerScope.(page: Int) -> Unit,
 ) {
 
     val pagerState = rememberPagerState()
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-
         HorizontalPager(
             modifier = modifier,
             count = count,
             state = pagerState,
         ) { page ->
-
             PagerItemWithTransition(page = page) {
-
                 content.invoke(this@HorizontalPager, page)
             }
         }
@@ -38,7 +34,7 @@ fun HorizontalPagerWithTransition(
             pagerState = pagerState,
             activeColor = MaterialColor.primary,
             inactiveColor = MaterialColor.primaryContainer,
-            indicatorShape = RoundedCornerShape(dp_2)
+            indicatorShape = RoundedCornerShape(dp_2),
         )
     }
 }

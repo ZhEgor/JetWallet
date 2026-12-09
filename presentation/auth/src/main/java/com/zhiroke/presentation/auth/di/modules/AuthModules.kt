@@ -7,6 +7,6 @@ fun authModules() = module {
         interactorsModule(),
         reducersModule(),
         utilsModule(),
-        viewModelsModule()
+        viewModelsModule(),
     )
 }

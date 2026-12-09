@@ -13,32 +13,25 @@ import com.zhiroke.core.theme.demensions.dp_16
 import com.zhiroke.core.theme.utils.MaterialColor
 import com.zhiroke.core.theme.utils.MaterialShapes
 
-
-/**
- * For loading state
- */
+/** For loading state */
 @Composable
 internal fun ShimmeringFrontSideCard() {
 
     EuropeanCardRatioContainer(modifier = Modifier.clip(shape = MaterialShapes.medium)) {
-
         StatelessFrontSideCard(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(color = MaterialColor.primaryContainer)
-                .padding(all = dp_16),
+            modifier =
+                Modifier.fillMaxSize()
+                    .background(color = MaterialColor.primaryContainer)
+                    .padding(all = dp_16),
             cardNumberContent = {
-
                 ShimmeringTextSize(text = "1234567812345678")
             },
             expirationDateContent = {
-
                 ShimmeringTextSize(text = "11/99")
             },
             cardholderContent = {
-
                 ShimmeringTextSize(text = "Egor Zhir")
-            }
+            },
         )
     }
 }

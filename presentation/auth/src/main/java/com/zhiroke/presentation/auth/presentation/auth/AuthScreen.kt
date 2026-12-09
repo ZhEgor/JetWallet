@@ -35,11 +35,13 @@ private fun AuthScreen(viewModel: AuthViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Box(modifier = Modifier.fillMaxSize()) {
-
         when (state.screenStatus) {
-            AuthState.AuthScreenStatus.LOG_IN -> LoginBlock(viewModel = viewModel, state = state.loginState)
-            AuthState.AuthScreenStatus.SET_PIN -> SetPINBlock(viewModel = viewModel, state = state.setPINState)
-            AuthState.AuthScreenStatus.CONFIRM_PIN -> ConfirmPINBlock(viewModel = viewModel, state = state.confirmPINState)
+            AuthState.AuthScreenStatus.LOG_IN ->
+                LoginBlock(viewModel = viewModel, state = state.loginState)
+            AuthState.AuthScreenStatus.SET_PIN ->
+                SetPINBlock(viewModel = viewModel, state = state.setPINState)
+            AuthState.AuthScreenStatus.CONFIRM_PIN ->
+                ConfirmPINBlock(viewModel = viewModel, state = state.confirmPINState)
         }
     }
 
@@ -50,22 +52,18 @@ private fun AuthScreen(viewModel: AuthViewModel = koinViewModel()) {
 private fun BoxScope.LoginBlock(viewModel: AuthViewModel, state: AuthState.LoginState) {
 
     Column(
-        modifier = Modifier
-            .wrapContentSize()
-            .padding(bottom = dp_32)
-            .align(Alignment.BottomCenter),
-        verticalArrangement = Arrangement.spacedBy(space = dp_32, alignment = Alignment.Bottom)
+        modifier = Modifier.wrapContentSize().padding(bottom = dp_32).align(Alignment.BottomCenter),
+        verticalArrangement = Arrangement.spacedBy(space = dp_32, alignment = Alignment.Bottom),
     ) {
-
         Text(
             modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
-            text = stringResource(R.string.enter_pin_code)
+            text = stringResource(R.string.enter_pin_code),
         )
 
         PINField(
             modifier = Modifier.align(Alignment.CenterHorizontally),
             pin = state.pin,
-            visible = false
+            visible = false,
         )
 
         DialKeyboardBlock(
@@ -76,15 +74,21 @@ private fun BoxScope.LoginBlock(viewModel: AuthViewModel, state: AuthState.Login
         )
 
         TextButton(onClick = viewModel::showDropDataPopUp) {
-
             Text(text = stringResource(R.string.dont_remember_pin))
         }
     }
 
-    DropDataPopUp(popUpState = state.dropDataPopUpState, onHide = viewModel::hideDropDataPopUp, onDropData = viewModel::dropAllData)
+    DropDataPopUp(
+        popUpState = state.dropDataPopUpState,
+        onHide = viewModel::hideDropDataPopUp,
+        onDropData = viewModel::dropAllData,
+    )
 
     if (state.secondsLeftToBeUnlocked != null) {
-        LockedScreenOverlay(text = stringResource(id = R.string.placeholder_try_again, state.secondsLeftToBeUnlocked))
+        LockedScreenOverlay(
+            text =
+                stringResource(id = R.string.placeholder_try_again, state.secondsLeftToBeUnlocked),
+        )
     }
 }
 
@@ -92,33 +96,29 @@ private fun BoxScope.LoginBlock(viewModel: AuthViewModel, state: AuthState.Login
 private fun BoxScope.SetPINBlock(viewModel: AuthViewModel, state: AuthState.SetPINState) {
 
     TertiaryTextButton(
-        modifier = Modifier
-            .height(height = dp_64)
-            .align(Alignment.TopEnd)
-            .padding(top = dp_16, end = dp_16),
+        modifier =
+            Modifier.height(height = dp_64)
+                .align(Alignment.TopEnd)
+                .padding(top = dp_16, end = dp_16),
         resId = R.string.btn_next,
         fontSize = MaterialTypography.labelLarge.fontSize,
         enabled = state.pin.length == 4,
-        onClick = viewModel::changeScreenStatusToConfirmPIN
+        onClick = viewModel::changeScreenStatusToConfirmPIN,
     )
 
     Column(
-        modifier = Modifier
-            .wrapContentSize()
-            .padding(bottom = dp_32)
-            .align(Alignment.BottomCenter),
-        verticalArrangement = Arrangement.spacedBy(space = dp_32, alignment = Alignment.Bottom)
+        modifier = Modifier.wrapContentSize().padding(bottom = dp_32).align(Alignment.BottomCenter),
+        verticalArrangement = Arrangement.spacedBy(space = dp_32, alignment = Alignment.Bottom),
     ) {
-
         Text(
             modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
-            text = stringResource(R.string.set_pin_code)
+            text = stringResource(R.string.set_pin_code),
         )
 
         PINField(
             modifier = Modifier.align(Alignment.CenterHorizontally),
             pin = state.pin,
-            visible = true
+            visible = true,
         )
 
         DialKeyboardBlock(
@@ -136,43 +136,37 @@ private fun BoxScope.ConfirmPINBlock(viewModel: AuthViewModel, state: AuthState.
     BackHandler(onBack = viewModel::changeScreenStatusToSetPIN)
 
     TertiaryTextButton(
-        modifier = Modifier
-            .align(Alignment.TopStart)
-            .padding(top = dp_16, start = dp_16),
+        modifier = Modifier.align(Alignment.TopStart).padding(top = dp_16, start = dp_16),
         resId = R.string.btn_back,
         fontSize = MaterialTypography.labelLarge.fontSize,
         enabled = true,
-        onClick = viewModel::changeScreenStatusToSetPIN
+        onClick = viewModel::changeScreenStatusToSetPIN,
     )
 
     TertiaryTextButton(
-        modifier = Modifier
-            .height(height = dp_64)
-            .align(Alignment.TopEnd)
-            .padding(top = dp_16, end = dp_16),
+        modifier =
+            Modifier.height(height = dp_64)
+                .align(Alignment.TopEnd)
+                .padding(top = dp_16, end = dp_16),
         resId = R.string.btn_confirm,
         fontSize = MaterialTypography.labelLarge.fontSize,
         enabled = state.pin.length == 4,
-        onClick = viewModel::confirmPIN
+        onClick = viewModel::confirmPIN,
     )
 
     Column(
-        modifier = Modifier
-            .wrapContentSize()
-            .padding(bottom = dp_32)
-            .align(Alignment.BottomCenter),
-        verticalArrangement = Arrangement.spacedBy(space = dp_32, alignment = Alignment.Bottom)
+        modifier = Modifier.wrapContentSize().padding(bottom = dp_32).align(Alignment.BottomCenter),
+        verticalArrangement = Arrangement.spacedBy(space = dp_32, alignment = Alignment.Bottom),
     ) {
-
         Text(
             modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
-            text = stringResource(R.string.confirm_pin_code)
+            text = stringResource(R.string.confirm_pin_code),
         )
 
         PINField(
             modifier = Modifier.align(Alignment.CenterHorizontally),
             pin = state.pin,
-            visible = true
+            visible = true,
         )
 
         DialKeyboardBlock(

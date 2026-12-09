@@ -18,29 +18,29 @@ internal fun DigitDialButton(
     modifier: Modifier = Modifier,
     digit: String,
     fontSize: TextUnit,
-    onClick: (PINKeyboardCommand) -> Unit
+    onClick: (PINKeyboardCommand) -> Unit,
 ) {
 
     val onButtonClick = rememberLambda {
         onClick.invoke(PINKeyboardCommand.WriteCharacter(character = digit))
     }
 
-    val buttonColors = ButtonDefaults.buttonColors(
-        containerColor = MaterialColor.primary,
-        contentColor = MaterialColor.onPrimary
-    )
+    val buttonColors =
+        ButtonDefaults.buttonColors(
+            containerColor = MaterialColor.primary,
+            contentColor = MaterialColor.onPrimary,
+        )
 
     Button(
         modifier = modifier,
         colors = buttonColors,
         shape = CircleShape,
         onClick = onButtonClick,
-        contentPadding = PaddingValues(dp_0)
+        contentPadding = PaddingValues(dp_0),
     ) {
-
         Text(
             text = digit,
-            fontSize = fontSize
+            fontSize = fontSize,
         )
     }
 }

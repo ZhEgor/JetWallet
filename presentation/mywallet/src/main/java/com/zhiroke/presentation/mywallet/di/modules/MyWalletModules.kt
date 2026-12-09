@@ -6,6 +6,6 @@ fun myWalletModules() = module {
     includes(
         interactorsModule(),
         reducersModule(),
-        viewModelsModule()
+        viewModelsModule(),
     )
 }

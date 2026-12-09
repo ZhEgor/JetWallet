@@ -1,7 +1,7 @@
 package com.zhiroke.core.components.popup
 
 data class PopUpState(
-    val isShown: Boolean
+    val isShown: Boolean,
 ) {
 
     companion object {

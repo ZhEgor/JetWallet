@@ -20,30 +20,24 @@ import com.zhiroke.core.theme.utils.MaterialShapes
 import com.zhiroke.presentation.mywallet.R
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.common.CardTextContainer
 
-
 @Composable
 internal fun EmptyBankCard(modifier: Modifier = Modifier) {
 
     EuropeanCardRatioContainer(modifier = modifier) {
-
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(shape = MaterialShapes.medium)
-                .background(color = MaterialColor.primaryContainer),
-            contentAlignment = Alignment.Center
-        ) {
-
-            CardTextContainer(
-                modifier = Modifier
+            modifier =
+                Modifier.fillMaxSize()
                     .clip(shape = MaterialShapes.medium)
-                    .padding(horizontal = dp_48)
+                    .background(color = MaterialColor.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            CardTextContainer(
+                modifier = Modifier.clip(shape = MaterialShapes.medium).padding(horizontal = dp_48),
             ) {
-
                 Text(
                     modifier = Modifier.padding(vertical = dp_4, horizontal = dp_8),
                     text = stringResource(R.string.empty_card_text),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
             }
         }

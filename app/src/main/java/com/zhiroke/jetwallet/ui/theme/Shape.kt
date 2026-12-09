@@ -8,10 +8,11 @@ import com.zhiroke.core.theme.demensions.dp_24
 import com.zhiroke.core.theme.demensions.dp_4
 import com.zhiroke.core.theme.demensions.dp_8
 
-val replyShapes = Shapes(
-    extraSmall = RoundedCornerShape(dp_4),
-    small = RoundedCornerShape(dp_8),
-    medium = RoundedCornerShape(dp_12),
-    large = RoundedCornerShape(dp_16),
-    extraLarge = RoundedCornerShape(dp_24)
-)
+val replyShapes =
+    Shapes(
+        extraSmall = RoundedCornerShape(dp_4),
+        small = RoundedCornerShape(dp_8),
+        medium = RoundedCornerShape(dp_12),
+        large = RoundedCornerShape(dp_16),
+        extraLarge = RoundedCornerShape(dp_24),
+    )
