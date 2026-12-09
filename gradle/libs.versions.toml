@@ -33,11 +33,11 @@ koin = "3.2.2"
 
 # Persistence
 room = "2.4.3"
-sqlcipher = "4.5.4"
+sqlcipher = "4.21.0"
 
 # CameraX & ML Kit
-cameraX = "1.4.0"
-cameraXMlKit = "1.2.0-beta02"
+cameraX = "1.7.0"
+cameraXMlKit = "1.7.0"
 mlKitTextRecognition = "18.0.2"
 
 # Testing
@@ -99,7 +99,7 @@ koin-androidx-compose = { group = "io.insert-koin", name = "koin-androidx-compos
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
-sqlcipher = { group = "net.zetetic", name = "android-database-sqlcipher", version.ref = "sqlcipher" }
+sqlcipher = { group = "net.zetetic", name = "sqlcipher-android", version.ref = "sqlcipher" }
 
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }

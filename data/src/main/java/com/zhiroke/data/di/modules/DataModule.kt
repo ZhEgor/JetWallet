@@ -12,7 +12,7 @@ import com.zhiroke.data.datasources.room.database.WalletDatabase
 import com.zhiroke.data.datasources.securedprefs.SecuredPrefs
 import com.zhiroke.data.datasources.securedprefs.SecuredPrefsImpl
 import com.zhiroke.data.util.PasswordProvider
-import net.sqlcipher.database.SupportFactory
+import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
@@ -29,9 +29,10 @@ fun dataModule() = module {
 }
 
 internal fun provideWalletRoomDatabase(context: Context, passwordProvider: PasswordProvider): WalletDatabase {
+    System.loadLibrary("sqlcipher")
     val password = passwordProvider.getPassword(fileName = "wallet_db_password.bin")
     return Room.databaseBuilder(context, WalletDatabase::class.java, WALLET_DATABASE_NAME).run {
-        openHelperFactory(SupportFactory(password))
+        openHelperFactory(SupportOpenHelperFactory(password))
         build()
     }
 }
