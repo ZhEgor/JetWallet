@@ -1,15 +1,15 @@
 plugins {
-    id("com.android.library")
-    kotlin("android")
-    id("org.jetbrains.kotlin.plugin.compose")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "com.zhiroke.core.common"
-    compileSdk = Configs.compileSdk
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdk = Configs.minSdk
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -45,13 +45,12 @@ android {
 
 dependencies {
 
-    implementation(Libs.AndroidX.coreKtx)
-    implementation(Libs.AndroidX.activityCompose)
-    implementation(Libs.Lifecycle.runtimeKtx)
-    implementation(Libs.Coroutines.core)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.kotlinx.coroutines.core)
 
-    implementation(Libs.Permissions.accompanist)
+    implementation(libs.accompanist.permissions)
 
-    implementation(Libs.Koin.core)
-    implementation(Libs.Koin.android)
+    implementation(libs.bundles.koin.android)
 }

@@ -3,9 +3,9 @@ import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
-    id("com.android.application")
-    kotlin("android")
-    id("org.jetbrains.kotlin.plugin.compose")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
 
 val signingProps = Properties()
@@ -16,15 +16,15 @@ if (singingPropertiesFile.exists()) {
 }
 
 android {
-    namespace = Configs.packageName
-    compileSdk = Configs.compileSdk
+    namespace = "com.zhiroke.jetwallet"
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = Configs.packageName
-        minSdk = Configs.minSdk
-        targetSdk = Configs.targetSdk
-        versionCode = Configs.versionCode
-        versionName = Configs.versionName
+        applicationId = "com.zhiroke.jetwallet"
+        minSdk = libs.versions.minSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
+        versionCode = libs.versions.versionCode.get().toInt()
+        versionName = libs.versions.versionName.get()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -94,20 +94,19 @@ kotlin {
 
 
 dependencies {
-    implementation(project(":core:navigation"))
-    implementation(project(":core:common"))
-    implementation(project(":core:theme"))
-    implementation(project(":data"))
-    implementation(project(":domain"))
-    implementation(project(":presentation:mywallet"))
-    implementation(project(":presentation:auth"))
+    implementation(projects.core.navigation)
+    implementation(projects.core.common)
+    implementation(projects.core.theme)
+    implementation(projects.data)
+    implementation(projects.domain)
+    implementation(projects.presentation.mywallet)
+    implementation(projects.presentation.auth)
 
-    implementation(Libs.AndroidX.coreKtx)
-    implementation(Libs.AndroidX.activityCompose)
-    implementation(Libs.Lifecycle.runtimeKtx)
-    implementation(Libs.Compose.ui)
-    implementation(Libs.Compose.material3)
-    implementation(Libs.Navigation.navigationCompose)
-    implementation(Libs.Koin.core)
-    implementation(Libs.Koin.android)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.bundles.koin.android)
 }

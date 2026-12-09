@@ -1,15 +1,15 @@
 plugins {
-    id("com.android.library")
-    kotlin("android")
-    id("org.jetbrains.kotlin.plugin.compose")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "com.zhiroke.core.cardrecognition"
-    compileSdk = Configs.compileSdk
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdk = Configs.minSdk
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -45,19 +45,14 @@ android {
 
 dependencies {
 
-    implementation(project(":core:common"))
+    implementation(projects.core.common)
 
-    implementation(Libs.AndroidX.coreKtx)
-    implementation(Libs.Compose.ui)
-    implementation(Libs.Compose.toolingPreview)
-    implementation(Libs.Compose.material3)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.bundles.compose)
 
-    implementation(Libs.Coroutines.core)
+    implementation(libs.kotlinx.coroutines.core)
 
-    implementation(Libs.Gms.textRecognizerMlKit)
+    implementation(libs.play.services.mlkit.text.recognition)
 
-    implementation(Libs.CameraX.camera2)
-    implementation(Libs.CameraX.view)
-    implementation(Libs.CameraX.lifecycle)
-    implementation(Libs.CameraX.mlKit)
+    implementation(libs.bundles.camerax)
 }

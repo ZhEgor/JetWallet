@@ -1,17 +1,17 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.library")
-    kotlin("android")
-    id("org.jetbrains.kotlin.plugin.compose")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "com.zhiroke.presentation.mywallet"
-    compileSdk = Configs.compileSdk
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdk = Configs.minSdk
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -54,27 +54,22 @@ composeCompiler {
 }
 
 dependencies {
-    implementation(project(":domain"))
-    implementation(project(":core:common"))
-    implementation(project(":core:components"))
-    implementation(project(":core:navigation"))
-    implementation(project(":core:theme"))
-    implementation(project(":core:cardrecognition"))
+    implementation(projects.domain)
+    implementation(projects.core.common)
+    implementation(projects.core.components)
+    implementation(projects.core.navigation)
+    implementation(projects.core.theme)
+    implementation(projects.core.cardrecognition)
 
-    implementation(Libs.AndroidX.coreKtx)
-    implementation(Libs.Lifecycle.runtimeKtx)
-    implementation(Libs.Lifecycle.runtimeCompose)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
 
-    implementation(Libs.Compose.ui)
-    implementation(Libs.Compose.toolingPreview)
-    implementation(Libs.Compose.material3)
-    implementation(Libs.Compose.accompanistPager)
-    implementation(Libs.Compose.materialIconsExtended)
-    implementation(Libs.Compose.materialIconsExtended)
+    implementation(libs.bundles.compose)
+    implementation(libs.accompanist.pager)
+    implementation(libs.androidx.compose.material.icons.extended)
 
-    implementation(Libs.Coil.compose)
+    implementation(libs.coil.compose)
 
-    implementation(Libs.Koin.core)
-    implementation(Libs.Koin.android)
-    implementation(Libs.Koin.compose)
+    implementation(libs.bundles.koin.compose)
 }

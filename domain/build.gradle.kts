@@ -1,14 +1,14 @@
 plugins {
-    id("com.android.library")
-    kotlin("android")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
 }
 
 android {
     namespace = "com.zhiroke.domain"
-    compileSdk = Configs.compileSdk
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdk = Configs.minSdk
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -40,13 +40,12 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:common"))
-    implementation(project(":data"))
+    implementation(projects.core.common)
+    implementation(projects.data)
 
-    implementation(Libs.AndroidX.coreKtx)
-    implementation(Libs.Lifecycle.runtimeKtx)
-    implementation(Libs.Compose.runtime) // need to make ui models stable
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.compose.runtime) // need to make ui models stable
 
-    implementation(Libs.Koin.core)
-    implementation(Libs.Koin.android)
+    implementation(libs.bundles.koin.android)
 }

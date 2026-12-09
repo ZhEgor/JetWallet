@@ -1,16 +1,16 @@
 plugins {
-    id("com.android.library")
-    kotlin("android")
-    kotlin("kapt")
-    id("kotlin-parcelize")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.parcelize)
 }
 
 android {
     namespace = "com.zhiroke.data"
-    compileSdk = Configs.compileSdk
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdk = Configs.minSdk
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -49,19 +49,16 @@ android {
 
 dependencies {
 
-    implementation(Libs.AndroidX.coreKtx)
+    implementation(libs.androidx.core.ktx)
 
-    implementation(Libs.Room.runtime)
-    implementation(Libs.Room.ktx)
-    kapt(Libs.Room.compiler)
-    implementation(Libs.SqlCipher.cipher)
-    implementation(Libs.Security.crypto)
+    implementation(libs.bundles.room)
+    kapt(libs.androidx.room.compiler)
+    implementation(libs.sqlcipher)
+    implementation(libs.androidx.security.crypto)
 
-    implementation(Libs.Koin.core)
-    implementation(Libs.Koin.android)
+    implementation(libs.bundles.koin.android)
 
-    androidTestImplementation(Libs.Test.jUnit)
-    androidTestImplementation(Libs.Test.androidJUnit)
-    androidTestImplementation(Libs.Test.espresso)
-    androidTestImplementation(Libs.Test.googleTruth)
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.bundles.android.test)
+    androidTestImplementation(libs.google.truth)
 }

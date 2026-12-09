@@ -1,16 +1,15 @@
 plugins {
-    id("com.android.library")
-    kotlin("android")
-    id("org.jetbrains.kotlin.plugin.compose")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
-//apply<plugins.KotlinAndroidConfigurationPlugin>() //TODO: Finalize
 
 android {
     namespace = "com.zhiroke.core.navigation"
-    compileSdk = Configs.compileSdk
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdk = Configs.minSdk
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -46,7 +45,7 @@ android {
 
 dependencies {
 
-    implementation(Libs.AndroidX.coreKtx)
-    implementation(Libs.Koin.core)
-    implementation(Libs.Navigation.navigationCompose)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.koin.core)
+    implementation(libs.androidx.navigation.compose)
 }
