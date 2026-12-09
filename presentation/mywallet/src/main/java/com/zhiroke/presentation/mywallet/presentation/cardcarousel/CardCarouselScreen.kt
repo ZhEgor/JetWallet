@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.compose.ExperimentalLifecycleComposeApi
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.accompanist.pager.ExperimentalPagerApi
 import com.zhiroke.core.common.utils.copyToClipboardWithVibration
@@ -19,16 +18,15 @@ import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.ca
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.card.front.EmptyBankCard
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.popups.AddCardPopUp
 import com.zhiroke.presentation.mywallet.presentation.cardcarousel.components.popups.EditCardPopUp
-import org.koin.androidx.compose.getViewModel
+import org.koin.androidx.compose.koinViewModel
 
 
 @Composable
 fun CardCarouselRoute() {
 
-    CardCarouselScreen(viewModel = getViewModel())
+    CardCarouselScreen(viewModel = koinViewModel())
 }
 
-@OptIn(ExperimentalLifecycleComposeApi::class)
 @Composable
 private fun CardCarouselScreen(viewModel: CardCarouselViewModel) {
 

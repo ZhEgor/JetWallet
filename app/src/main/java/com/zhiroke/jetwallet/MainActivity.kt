@@ -8,7 +8,6 @@ import com.zhiroke.core.navigation.utils.detachNavController
 import com.zhiroke.jetwallet.ui.JetWallet
 import com.zhiroke.presentation.auth.utils.managers.attachBiometricAuthManager
 import com.zhiroke.presentation.auth.utils.managers.detachBiometricAuthManager
-import org.koin.android.BuildConfig
 
 class MainActivity : FragmentActivity() {
 

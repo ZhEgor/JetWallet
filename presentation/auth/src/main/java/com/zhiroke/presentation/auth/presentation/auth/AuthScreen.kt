@@ -9,7 +9,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.compose.ExperimentalLifecycleComposeApi
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zhiroke.core.components.toasts.ErrorToast
 import com.zhiroke.core.theme.demensions.dp_16
@@ -22,7 +21,7 @@ import com.zhiroke.presentation.auth.presentation.auth.components.dialkeyboard.D
 import com.zhiroke.presentation.auth.presentation.auth.components.overlays.LockedScreenOverlay
 import com.zhiroke.presentation.auth.presentation.auth.components.passwordfield.PINField
 import com.zhiroke.presentation.auth.presentation.auth.components.popups.DropDataPopUp
-import org.koin.androidx.compose.getViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun AuthRoute() {
@@ -30,9 +29,8 @@ fun AuthRoute() {
     AuthScreen()
 }
 
-@OptIn(ExperimentalLifecycleComposeApi::class)
 @Composable
-private fun AuthScreen(viewModel: AuthViewModel = getViewModel()) {
+private fun AuthScreen(viewModel: AuthViewModel = koinViewModel()) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
 

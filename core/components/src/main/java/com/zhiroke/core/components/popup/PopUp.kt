@@ -32,7 +32,7 @@ fun PopUp(
     val state = rememberModalBottomSheetState(
         initialValue = ModalBottomSheetValue.Hidden,
         skipHalfExpanded = true,
-        confirmStateChange = { newState ->
+        confirmValueChange = { newState ->
             if (newState == ModalBottomSheetValue.Hidden) {
                 onHide.invoke()
             }

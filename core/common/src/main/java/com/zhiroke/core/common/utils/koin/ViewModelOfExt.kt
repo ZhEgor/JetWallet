@@ -2,7 +2,7 @@ package com.zhiroke.core.common.utils.koin
 
 import androidx.lifecycle.ViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
-import org.koin.core.module.KoinDefinition
+import org.koin.core.definition.KoinDefinition
 import org.koin.core.module.Module
 
 inline fun <reified R : ViewModel, reified T1, reified T2, reified T3, reified T4, reified T5, reified T6, reified T7, reified T8, reified T9, reified T10, reified T11> Module.viewModelOf(
@@ -87,31 +87,3 @@ inline fun <reified R : ViewModel, reified T1, reified T2, reified T3, reified T
 ): KoinDefinition<R> = viewModel {
     constructor(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get())
 }
-
-/*
-to generate
-fun main() {
-    (1..28).forEach { i ->
-        val result = buildString {
-            append("inline fun <reified R : ViewModel")
-            (1..i).forEach { j ->
-                append(", reified T$j")
-            }
-            append("> Module.viewModelOf(\n")
-            append("crossinline constructor: (T1")
-            (2..i).forEach { j ->
-                append(", T$j")
-            }
-            append(") -> R,\n")
-            append("): KoinDefinition<R> = viewModel {\n")
-            append("constructor(get()")
-            (2..i).forEach { j ->
-                append(", get()")
-            }
-            append(")\n")
-            append("}")
-            append("\n\n")
-        }
-        println(result)
-    }
-}*/
