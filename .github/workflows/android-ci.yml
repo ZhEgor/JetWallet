@@ -1,0 +1,30 @@
+name: Android CI
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+jobs:
+  formatter:
+    name: Formatter check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: setup JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: timurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Set execute permission for Gradle
+        run: chmod +x gradlew
+
+      - name: Run Spotless check
+        run: ./gradlew spotlessCheck
