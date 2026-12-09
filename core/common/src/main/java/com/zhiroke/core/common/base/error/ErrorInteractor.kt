@@ -8,18 +8,16 @@ interface ErrorInteractor<Event> {
 
     suspend fun tryCatch(
         onFailureHandler: ((e: Exception) -> ErrorEvent)? = null,
-        block: suspend () -> Event
+        block: suspend () -> Event,
     ): Event
 }
 
 interface SuspendableErrorInteractor : ErrorInteractor<BaseEvent> {
 
-    /**
-     * Executes a block, in case of failure, we handle it with a defined or default handler
-     */
+    /** Executes a block, in case of failure, we handle it with a defined or default handler */
     override suspend fun tryCatch(
         onFailureHandler: ((e: Exception) -> ErrorEvent)?,
-        block: suspend () -> BaseEvent
+        block: suspend () -> BaseEvent,
     ): BaseEvent {
         return try {
             block.invoke()
@@ -32,12 +30,10 @@ interface SuspendableErrorInteractor : ErrorInteractor<BaseEvent> {
 
 interface SubscriptionErrorInteractor : ErrorInteractor<Flow<BaseEvent>> {
 
-    /**
-     * Wrapping in result in Flow, implementation for @see SubscriptionInteractor
-     */
+    /** Wrapping in result in Flow, implementation for @see SubscriptionInteractor */
     override suspend fun tryCatch(
         onFailureHandler: ((e: Exception) -> ErrorEvent)?,
-        block: suspend () -> Flow<BaseEvent>
+        block: suspend () -> Flow<BaseEvent>,
     ): Flow<BaseEvent> {
         return try {
             block.invoke()

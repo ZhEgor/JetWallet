@@ -1,6 +1,6 @@
 package com.zhiroke.domain.repository.wallet.bankcard
 
-import com.zhiroke.data.room.dao.BankCardDao
+import com.zhiroke.data.datasources.room.dao.BankCardDao
 import com.zhiroke.domain.models.BankCard
 import com.zhiroke.domain.models.toLocal
 import com.zhiroke.domain.models.toUi
@@ -23,6 +23,8 @@ internal class BankCardRepositoryImpl(private val bankCardDao: BankCardDao) : Ba
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun fetchAll(): Flow<List<BankCard>> {
-        return bankCardDao.readAll().flatMapLatest { list -> flowOf(list.map { localCard -> localCard.toUi() }) }
+        return bankCardDao.readAll().flatMapLatest { list ->
+            flowOf(list.map { localCard -> localCard.toUi() })
+        }
     }
 }

@@ -1,15 +1,14 @@
 plugins {
-    id("com.android.library")
-    kotlin("android")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
 }
-
 
 android {
     namespace = "com.zhiroke.core.components"
-    compileSdk = Configs.compileSdk
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdk = Configs.minSdk
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -17,44 +16,42 @@ android {
 
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
+    flavorDimensions += listOf("default")
+
+    productFlavors {
+        register("prod")
+        register("dev")
+    }
+
     buildFeatures {
         compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = Versions.composeCompiler
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
 }
 
 dependencies {
-    implementation(project(":core:common"))
-    implementation(project(":core:theme"))
+    implementation(projects.core.common)
+    implementation(projects.core.theme)
 
-    implementation(Libs.AndroidX.coreKtx)
-    implementation(Libs.AndroidX.activityCompose)
-    implementation(Libs.Lifecycle.runtimeKtx)
-    implementation(Libs.Compose.ui)
-    implementation(Libs.Compose.uiUtils)
-    implementation(Libs.Compose.toolingPreview)
-    implementation(Libs.Compose.material3)
-    implementation(Libs.Compose.accompanistPager)
-    implementation(Libs.Compose.accompanistPagerIndicator)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.bundles.compose)
+    implementation(libs.androidx.compose.ui.util)
+    implementation(libs.accompanist.pager)
+    implementation(libs.accompanist.pager.indicators)
 
-    testImplementation(Libs.Test.jUnit)
-    androidTestImplementation(Libs.Test.androidJUnit)
-    androidTestImplementation(Libs.Test.espresso)
-    androidTestImplementation(Libs.Compose.testJunit4)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.bundles.android.test)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 }

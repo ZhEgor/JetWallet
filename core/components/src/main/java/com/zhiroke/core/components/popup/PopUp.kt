@@ -17,27 +17,28 @@ import com.zhiroke.core.components.popup.components.Dash
 import com.zhiroke.core.theme.demensions.dp_16
 import com.zhiroke.core.theme.utils.MaterialColor
 
-
 @OptIn(ExperimentalMaterialApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun PopUp(
     popUpState: PopUpState,
+    heightFraction: Float = 0.85f,
     onHide: () -> Unit,
-    content: @Composable BoxScope.() -> Unit
+    content: @Composable BoxScope.() -> Unit,
 ) {
 
     val keyboardController = LocalSoftwareKeyboardController.current
 
-    val state = rememberModalBottomSheetState(
-        initialValue = ModalBottomSheetValue.Hidden,
-        skipHalfExpanded = true,
-        confirmStateChange = { newState ->
-            if (newState == ModalBottomSheetValue.Hidden) {
-                onHide.invoke()
-            }
-            true
-        }
-    )
+    val state =
+        rememberModalBottomSheetState(
+            initialValue = ModalBottomSheetValue.Hidden,
+            skipHalfExpanded = true,
+            confirmValueChange = { newState ->
+                if (newState == ModalBottomSheetValue.Hidden) {
+                    onHide.invoke()
+                }
+                true
+            },
+        )
 
     BackHandler(onBack = onHide, enabled = popUpState.isShown)
 
@@ -56,20 +57,16 @@ fun PopUp(
         sheetState = state,
         sheetShape = RoundedCornerShape(topStart = dp_16, topEnd = dp_16),
         sheetContent = {
-
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.85f),
-                horizontalAlignment = Alignment.CenterHorizontally
+                modifier = Modifier.fillMaxWidth().fillMaxHeight(fraction = heightFraction),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-
                 Dash()
 
                 Box(modifier = Modifier.fillMaxSize(), content = content)
             }
         },
         sheetBackgroundColor = MaterialColor.background,
-        content = {}
+        content = {},
     )
 }

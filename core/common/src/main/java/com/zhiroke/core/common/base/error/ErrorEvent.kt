@@ -7,5 +7,5 @@ interface ErrorEvent : BaseEvent {
 }
 
 data class DefaultErrorEvent(
-    override val errorMessage: String?
+    override val errorMessage: String?,
 ) : ErrorEvent

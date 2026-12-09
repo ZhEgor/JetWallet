@@ -11,43 +11,44 @@ import com.google.accompanist.pager.PagerScope
 import com.google.accompanist.pager.calculateCurrentOffsetForPage
 import kotlin.math.absoluteValue
 
-
 @OptIn(ExperimentalPagerApi::class)
 @Composable
 fun PagerScope.PagerItemWithTransition(
     modifier: Modifier = Modifier,
     page: Int,
-    content: @Composable BoxScope.() -> Unit
+    content: @Composable BoxScope.() -> Unit,
 ) {
 
     StatelessPagerItem(
-        modifier = modifier.graphicsLayer {
+        modifier =
+            modifier.graphicsLayer {
+                val pageOffset = calculateCurrentOffsetForPage(page = page).absoluteValue
 
-            val pageOffset = calculateCurrentOffsetForPage(page = page).absoluteValue
+                lerp(
+                        start = 0.85f,
+                        stop = 1f,
+                        fraction = 1f - pageOffset.coerceIn(0f, 1f),
+                    )
+                    .also { scale ->
+                        scaleX = scale
+                        scaleY = scale
+                    }
 
-            lerp(
-                start = 0.85f,
-                stop = 1f,
-                fraction = 1f - pageOffset.coerceIn(0f, 1f)
-            ).also { scale ->
-                scaleX = scale
-                scaleY = scale
-            }
-
-            alpha = lerp(
-                start = 0.5f,
-                stop = 1f,
-                fraction = 1f - pageOffset.coerceIn(0f, 1f)
-            )
-        },
-        content = content
+                alpha =
+                    lerp(
+                        start = 0.5f,
+                        stop = 1f,
+                        fraction = 1f - pageOffset.coerceIn(0f, 1f),
+                    )
+            },
+        content = content,
     )
 }
 
 @Composable
 private fun StatelessPagerItem(
     modifier: Modifier = Modifier,
-    content: @Composable BoxScope.() -> Unit
+    content: @Composable BoxScope.() -> Unit,
 ) {
 
     Box(modifier = modifier) {

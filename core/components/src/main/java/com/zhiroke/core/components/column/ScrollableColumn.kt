@@ -14,15 +14,15 @@ inline fun ScrollableColumn(
     modifier: Modifier = Modifier,
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
 
     val state = rememberScrollState()
-    
+
     Column(
         modifier = modifier.verticalScroll(state = state, reverseScrolling = true),
         verticalArrangement = verticalArrangement,
         horizontalAlignment = horizontalAlignment,
-        content = content
+        content = content,
     )
 }

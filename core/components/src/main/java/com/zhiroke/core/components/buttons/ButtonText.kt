@@ -11,7 +11,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.zhiroke.core.theme.utils.MaterialColor
 import com.zhiroke.core.theme.utils.MaterialShapes
 
-
 @Composable
 fun ButtonText(
     modifier: Modifier = Modifier,
@@ -20,10 +19,11 @@ fun ButtonText(
     onClick: () -> Unit,
 ) {
 
-    val buttonColors = ButtonDefaults.buttonColors(
-        containerColor = MaterialColor.secondary,
-        contentColor = MaterialColor.onSecondary
-    )
+    val buttonColors =
+        ButtonDefaults.buttonColors(
+            containerColor = MaterialColor.secondary,
+            contentColor = MaterialColor.onSecondary,
+        )
 
     Button(
         modifier = modifier,
@@ -32,7 +32,6 @@ fun ButtonText(
         onClick = onClick,
         enabled = enabled,
     ) {
-
         Text(text = text)
     }
 }
@@ -56,7 +55,5 @@ fun ButtonText(
 @Preview
 @Composable
 private fun ButtonTextPreview() {
-    ButtonText(text = "Create") {
-
-    }
+    ButtonText(text = "Create") {}
 }

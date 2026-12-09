@@ -1,59 +1,57 @@
 plugins {
-    id("com.android.library")
-    kotlin("android")
-    kotlin("kapt")
-    id("kotlin-parcelize")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.parcelize)
 }
 
 android {
     namespace = "com.zhiroke.data"
-    compileSdk = Configs.compileSdk
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdk = Configs.minSdk
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
-
-        kapt {
-            arguments {
-                arg("room.schemaLocation", "$projectDir/schemas")
-            }
-        }
     }
 
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
+    flavorDimensions += listOf("default")
+
+    productFlavors {
+        register("prod")
+        register("dev")
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
+    implementation(libs.androidx.core.ktx)
 
-    implementation(Libs.AndroidX.coreKtx)
+    implementation(libs.bundles.room)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.sqlcipher)
+    implementation(libs.androidx.security.crypto)
 
-    implementation(Libs.Room.runtime)
-    implementation(Libs.Room.ktx)
-    kapt(Libs.Room.compiler)
-    implementation(Libs.SqlCipher.cipher)
+    implementation(libs.bundles.koin.android)
 
-    implementation(Libs.Koin.core)
-    implementation(Libs.Koin.android)
-
-    testImplementation(Libs.Test.jUnit)
-    androidTestImplementation(Libs.Test.androidJUnit)
-    androidTestImplementation(Libs.Test.espresso)
-    androidTestImplementation(Libs.Compose.testJunit4)
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.bundles.android.test)
+    androidTestImplementation(libs.google.truth)
 }

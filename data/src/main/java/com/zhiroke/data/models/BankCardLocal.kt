@@ -6,8 +6,7 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = BankCardLocal.TABLE_NAME)
 data class BankCardLocal(
-    @PrimaryKey
-    @ColumnInfo(name = COLUMN_ID) val id: String,
+    @PrimaryKey @ColumnInfo(name = COLUMN_ID) val id: String,
     @ColumnInfo(name = COLUMN_NUMBER) val number: String,
     @ColumnInfo(name = COLUMN_CARDHOLDER_NAME) val cardholderName: String,
     @ColumnInfo(name = COLUMN_EXPIRATION_DATE) val expirationDate: String,
